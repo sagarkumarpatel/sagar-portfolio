@@ -155,8 +155,8 @@ export const experiences: Experience[] = [
       'Implemented multi-role JWT authorization, host data isolation, property mapping, and image uploads'
     ],
     techStack: ['React', 'Node.js', 'Express.js', 'MongoDB', 'Razorpay', 'Cloudinary'],
-    githubUrl: 'https://github.com/sagarkumarpatel',
-    liveUrl: '#',
+    githubUrl: 'https://github.com/sagarkumarpatel/Livora.git',
+    liveUrl: 'https://livoraa-sagar.vercel.app/listings',
     images: ['/projects/Livora.png']
   }
 ];
