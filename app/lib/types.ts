@@ -32,12 +32,16 @@ export interface Experience {
   id: string;
   title: string;
   company: string;
+  project?: string;
   location: string;
   startDate: string;
   endDate: string;
   current: boolean;
   description: string[];
   techStack: string[];
+  githubUrl?: string;
+  liveUrl?: string;
+  images?: string[];
 }
 
 export interface Education {

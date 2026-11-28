@@ -85,8 +85,9 @@ export const projects: Project[] = [
       'Implementing secure refresh-token rotation with JWT and Google OAuth',
       'End-to-end automated testing across API and browser workflows'
     ],
-    githubUrl: 'https://github.com/sagarkumarpatel',
-    images: [],
+    githubUrl: 'https://github.com/sagarkumarpatel/CampusOs.git',
+    liveUrl: 'https://campus-os-sagar.vercel.app/',
+    images: ['/projects/CampusOs.png'],
     year: 2026,
     category: 'fullstack'
   },
@@ -107,8 +108,9 @@ export const projects: Project[] = [
       'Reliable offline telemetry sync with encrypted local storage and GPS fallback',
       'Multi-tenant live alerting and incident mapping over Socket.io'
     ],
-    githubUrl: 'https://github.com/sagarkumarpatel',
-    images: [],
+    githubUrl: 'https://github.com/sagarkumarpatel/RideAlert.git',
+    liveUrl: 'https://ride-alert.vercel.app/login',
+    images: ['/projects/RideAlert.png'],
     year: 2026,
     category: 'fullstack'
   },
@@ -129,7 +131,8 @@ export const projects: Project[] = [
       'Streaming live agent logs reliably with FastAPI and Server-Sent Events',
       'Handling rate-limit recovery, retries, and malformed JSON outputs'
     ],
-    githubUrl: 'https://github.com/sagarkumarpatel',
+    githubUrl: 'https://github.com/sagarkumarpatel/ContentForge-AI.git',
+    liveUrl: '#',
     images: [],
     year: 2025,
     category: 'ai'
@@ -140,18 +143,21 @@ export const experiences: Experience[] = [
   {
     id: 'livora',
     title: 'Full Stack Developer Intern',
-    company: 'Livora',
+    company: 'Algo Tutor',
+    project: 'Livora',
     location: 'Remote',
-    startDate: '2025-06',
-    endDate: '2025-12',
+    startDate: '2026-05',
+    endDate: '2026-06',
     current: false,
     description: [
-      'Developed full-stack vacation rental marketplace with Node.js and MongoDB',
-      'Implemented image uploads with Cloudinary and geocoding with OpenStreetMap',
-      'Added user authentication and review system with star ratings',
-      'Deployed application on Render with MongoDB Atlas'
+      'Built a rental marketplace with transaction-safe bookings and double-booking prevention',
+      'Integrated Razorpay payments with signature verification and booking lifecycle management',
+      'Implemented multi-role JWT authorization, host data isolation, property mapping, and image uploads'
     ],
-    techStack: ['Node.js', 'Express', 'MongoDB', 'EJS', 'Cloudinary', 'Leaflet']
+    techStack: ['React', 'Node.js', 'Express.js', 'MongoDB', 'Razorpay', 'Cloudinary'],
+    githubUrl: 'https://github.com/sagarkumarpatel',
+    liveUrl: '#',
+    images: ['/projects/Livora.png']
   }
 ];
 
