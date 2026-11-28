@@ -6,7 +6,7 @@ export const personalInfo = {
   shortIntro: 'Building scalable web applications with modern tech stack. Passionate about AI-driven solutions and microservices architecture.',
   email: 'sagarkumarpatel018@gmail.com',
   location: 'Coimbatore, India',
-  resumeUrl: 'https://drive.google.com/file/d/17RAt1Bitqp7HCNLUcSwHMjfU2rs6yl1M/view?usp=drive_link',
+  resumeUrl: 'https://drive.google.com/file/d/1dOjvoDcdc2vHrb8sGHfI001kNu60mY0y/view?usp=drive_link',
   github: 'https://github.com/sagarkumarpatel',
   linkedin: 'https://www.linkedin.com/in/sagar-patel-8aa0b8324/',
   leetcode: 'https://leetcode.com/u/SagarPatel98212/',
@@ -216,7 +216,7 @@ export const achievements: Achievement[] = [
   {
     id: 'leetcode',
     title: 'LeetCode Rating 1928',
-    description: 'Top 10% globally | 600+ problems solved',
+    description: 'Top 10% globally | 700+ problems solved',
     date: '2026',
     type: 'coding',
     link: 'https://leetcode.com/u/SagarPatel98212/',
@@ -231,13 +231,51 @@ export const achievements: Achievement[] = [
     image: '/achievements/SkillRack_profile.png',  // Screenshot of your SkillRack profile
   },
   {
+    id: 'aws-cloud-practitioner',
+    title: 'AWS Certified Cloud Practitioner',
+    description: 'Amazon Web Services (AWS) Certification',
+    date: '2026',
+    type: 'certification',
+    image: '/achievements/aws-cloud-practitioner.png',
+    certificate: '/certificates/AWS Certified Cloud Practitioner certificate.pdf',
+    link: 'https://aws.amazon.com/verification',
+  },
+  {
+    id: 'aws-solutions-architect',
+    title: 'AWS Solutions Architect - Associate',
+    description: 'AWS Training & Certification (SAA-C03)',
+    date: '2026',
+    type: 'certification',
+    image: '/achievements/aws-solutions-architect.png',
+    certificate: '/certificates/Aws Solution Architech.pdf',
+  },
+  {
+    id: 'nptel-design-thinking',
+    title: 'Design Thinking - A Primer (Elite)',
+    description: 'NPTEL Online Certification · IIT Madras (83%)',
+    date: '2026',
+    type: 'certification',
+    image: '/achievements/design-thinking.png',
+    certificate: '/certificates/Design_Thinking.pdf',
+  },
+  {
+    id: 'microsoft-generative-ai',
+    title: 'Introduction to Generative AI & Agents',
+    description: 'Microsoft Learn Certification',
+    date: '2026',
+    type: 'certification',
+    image: '/achievements/microsoft-generative-ai.png',
+    certificate: '/certificates/Generative_AI Microsoft.pdf',
+    link: 'https://learn.microsoft.com/en-us/users/sagarkumarpatel-0890/achievements/print/vs3p6q9m',
+  },
+  {
     id: 'dsa-cert',
     title: 'DSA Using C/C++',
     description: 'Udemy Certification',
     date: '2025',
     type: 'certification',
     image: '/achievements/data_structure certipicate.jpg',  // Certificate image
-    certificate: '/certificates/DATA_STRUCTURE CERTIPICATE',  // PDF certificate
+    certificate: '/certificates/DATA_STRUCTURE CERTIPICATE.pdf',  // PDF certificate
   },
   {
     id: 'oracle-java',
@@ -256,6 +294,7 @@ export const achievements: Achievement[] = [
     date: '2025',
     type: 'certification',
     image: '/achievements/Sql.png',  // Certificate screenshot
+    certificate: '/certificates/sql_intermediate certificate.pdf',
     link: 'https://www.hackerrank.com/certificates/YOUR_CERTIFICATE_ID',  // HackerRank verification link
   },
 ];
