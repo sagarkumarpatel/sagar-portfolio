@@ -1,19 +1,31 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { FiBriefcase, FiMapPin, FiCalendar, FiCheckCircle, FiGithub, FiExternalLink, FiCode } from 'react-icons/fi';
+import { FiBriefcase, FiMapPin, FiCalendar, FiCheckCircle, FiGithub, FiExternalLink, FiCode, FiAward, FiZoomIn, FiX } from 'react-icons/fi';
 import { experiences } from '@/app/lib/data';
+import { Experience as ExperienceType } from '@/app/lib/types';
 
 export default function Experience() {
   const [ref, inView] = useInView({
     triggerOnce: true,
     threshold: 0.1,
   });
+  const [selectedCertificate, setSelectedCertificate] = useState<ExperienceType | null>(null);
+
+  useEffect(() => {
+    if (!selectedCertificate) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedCertificate(null);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedCertificate]);
 
   return (
     <section id="experience" ref={ref} className="py-20 px-4">
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-5xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -144,8 +156,62 @@ export default function Experience() {
                 </div>
               </div>
 
-              {/* Empty spacer for layout */}
-              <div className="flex-1 hidden md:block" />
+              {/* Right side: Internship Certificate or spacer */}
+              {exp.certificateImage ? (
+                <div className={`flex-1 ml-8 md:ml-0 flex items-start ${
+                  index % 2 === 0 ? 'md:pl-12' : 'md:pr-12'
+                }`}>
+                  <div
+                    onClick={() => setSelectedCertificate(exp)}
+                    className="group w-full cursor-pointer bg-dark-card border border-dark-borderGlow rounded-xl overflow-hidden shadow-lg hover:shadow-xl hover:shadow-dark-accent/10 hover:border-dark-accent/50 transition-all"
+                  >
+                    <div className="px-5 py-3.5 border-b border-dark-borderGlow flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <span className="p-1.5 rounded-lg bg-gradient-to-r from-dark-accent to-orange-500 text-white">
+                          <FiAward className="text-sm" />
+                        </span>
+                        <span className="text-sm font-semibold text-dark-textMain">
+                          Internship Certificate
+                        </span>
+                      </div>
+                      <span className="text-xs text-dark-accent font-medium">
+                        Click to preview
+                      </span>
+                    </div>
+
+                    <div className="relative bg-dark-bg overflow-hidden">
+                      <img
+                        src={exp.certificateImage}
+                        alt={exp.certificateTitle || `${exp.company} Internship Certificate`}
+                        className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                      />
+                      <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/60 backdrop-blur-sm text-white text-sm font-medium">
+                          <FiZoomIn />
+                          Preview Certificate
+                        </span>
+                      </div>
+                    </div>
+
+                    {(exp.certificateTitle || exp.certificateIssuer) && (
+                      <div className="p-4">
+                        {exp.certificateTitle && (
+                          <h4 className="font-semibold text-sm text-dark-textMain mb-1">
+                            {exp.certificateTitle}
+                          </h4>
+                        )}
+                        {exp.certificateIssuer && (
+                          <p className="text-xs text-dark-textMuted">
+                            Issued by {exp.certificateIssuer}
+                          </p>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ) : (
+                <div className="flex-1 hidden md:block" />
+              )}
             </motion.div>
           ))}
 
@@ -158,6 +224,56 @@ export default function Experience() {
           )}
         </div>
       </div>
+
+      {/* Certificate Preview Modal */}
+      <AnimatePresence>
+        {selectedCertificate && selectedCertificate.certificateImage && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedCertificate(null)}
+            className="fixed inset-0 z-[100] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
+          >
+            <motion.div
+              initial={{ scale: 0.92, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.92, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-w-4xl w-full bg-dark-card border border-dark-borderGlow rounded-2xl overflow-hidden shadow-2xl"
+            >
+              <button
+                type="button"
+                aria-label="Close certificate preview"
+                onClick={() => setSelectedCertificate(null)}
+                className="absolute top-4 right-4 z-10 p-2 bg-black/60 rounded-full hover:bg-black/80 transition text-white"
+              >
+                <FiX size={22} />
+              </button>
+
+              <div className="bg-black/40 flex items-center justify-center">
+                <img
+                  src={selectedCertificate.certificateImage}
+                  alt={selectedCertificate.certificateTitle || `${selectedCertificate.company} Internship Certificate`}
+                  className="w-full h-auto max-h-[75vh] object-contain"
+                />
+              </div>
+
+              <div className="p-6">
+                <h3 className="text-xl font-bold text-dark-textMain mb-1">
+                  {selectedCertificate.certificateTitle || 'Internship Certificate'}
+                </h3>
+                <p className="text-sm text-dark-textMuted">
+                  {selectedCertificate.certificateIssuer
+                    ? `${selectedCertificate.certificateIssuer} · `
+                    : ''}
+                  {selectedCertificate.title} ({selectedCertificate.company})
+                </p>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

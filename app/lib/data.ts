@@ -157,7 +157,10 @@ export const experiences: Experience[] = [
     techStack: ['React', 'Node.js', 'Express.js', 'MongoDB', 'Razorpay', 'Cloudinary'],
     githubUrl: 'https://github.com/sagarkumarpatel/Livora.git',
     liveUrl: 'https://livoraa-sagar.vercel.app/listings',
-    images: ['/projects/Livora.png']
+    images: ['/projects/Livora.png'],
+    certificateImage: '/Intershipcertificate/intership.jpeg',
+    certificateTitle: 'MERN Stack Internship with Capstone Project',
+    certificateIssuer: 'Campus Aacharya'
   }
 ];
 

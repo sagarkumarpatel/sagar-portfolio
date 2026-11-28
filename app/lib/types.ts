@@ -42,6 +42,9 @@ export interface Experience {
   githubUrl?: string;
   liveUrl?: string;
   images?: string[];
+  certificateImage?: string;
+  certificateTitle?: string;
+  certificateIssuer?: string;
 }
 
 export interface Education {
