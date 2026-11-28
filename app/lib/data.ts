@@ -16,12 +16,12 @@ export const personalInfo = {
 // Add codingStats here
 export const codingStats = {
   leetcodeRating: 1928,
-  leetcodeRank: 'Top 11%',
-  leetcodeProblems: 600,  // Updated from 350 to 400
+  leetcodeRank: 'Top 10%',
+  leetcodeProblems: 700,  // Updated from 350 to 400
   skillrackRank: 9909,
   skillrackProblems: 1430,
   hackathonWins: 2,
-  projectsCompleted: 8,
+  projectsCompleted: 10,
 };
 
 export const skills: Skill[] = [

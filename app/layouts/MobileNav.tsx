@@ -18,6 +18,7 @@ const navItems = [
   { name: 'Experience', href: '#experience', icon: FiBriefcase },
   { name: 'Education', href: '#education', icon: FiBook },
   { name: 'Achievements', href: '#achievements', icon: FiAward },
+  { name: 'Certifications', href: '#certifications', icon: FiAward },
   { name: 'Contact', href: '#contact', icon: FiMail },
 ];
 

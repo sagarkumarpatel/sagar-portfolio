@@ -23,20 +23,20 @@ export default function AchievementGallery() {
   const [selectedImage, setSelectedImage] = useState<AchievementWithImage | null>(null);
   const [filter, setFilter] = useState<string>('all');
 
-  // Filter achievements that have images - Fixed type predicate
-  const achievementsWithImages = achievements.filter(
-    (achievement): achievement is AchievementWithImage => 
-      'image' in achievement && !!achievement.image
+  // Only show certifications in this section
+  const certificationItems = achievements.filter(
+    (achievement): achievement is AchievementWithImage =>
+      achievement.type === 'certification'
   );
 
-  const filteredAchievements = filter === 'all' 
-    ? achievementsWithImages 
-    : achievementsWithImages.filter(a => a.type === filter);
+  const filteredAchievements = filter === 'all'
+    ? certificationItems
+    : certificationItems.filter(a => a.type === filter);
 
-  const types = ['all', ...new Set(achievementsWithImages.map(a => a.type))];
+  const types = ['all', ...new Set(certificationItems.map(a => a.type))];
 
   return (
-    <section ref={ref} id="achievement-gallery" className="py-20 px-4 bg-dark-bg">
+    <section ref={ref} id="certifications" className="py-20 px-4 bg-dark-bg">
       <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -44,15 +44,15 @@ export default function AchievementGallery() {
           transition={{ duration: 0.6 }}
           className="text-center mb-12"
         >
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Achievement Gallery</h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">Certifications</h2>
           <div className="w-20 h-1 bg-gradient-to-r from-dark-accent to-orange-500 mx-auto rounded-full" />
           <p className="text-dark-textMuted mt-4">
-            Proof of excellence - Certificates, awards, and recognition
+            Verified courses, badges, and technical certifications
           </p>
         </motion.div>
 
         {/* Filter Buttons */}
-        {types.length > 1 && (
+        {types.length > 2 && (
           <div className="flex flex-wrap gap-3 justify-center mb-12">
             {types.map((type) => (
               <button
@@ -70,11 +70,11 @@ export default function AchievementGallery() {
           </div>
         )}
 
-        {/* Gallery Grid */}
-        {achievementsWithImages.length === 0 ? (
+        {/* Certifications Grid */}
+        {certificationItems.length === 0 ? (
           <div className="text-center py-12">
             <p className="text-dark-textMuted">
-              📸 Achievement images coming soon! Check back later.
+              📜 Certification details coming soon! Check back later.
             </p>
           </div>
         ) : (
