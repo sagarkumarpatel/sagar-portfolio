@@ -214,6 +214,14 @@ export const achievements: Achievement[] = [
     certificate: '/certificates/aiml-hackathon.pdf',  // Add PDF certificate if available
   },
   {
+    id: 'high-level-competition',
+    title: 'Second Prize - National Level Hackathon',
+    description: 'The Grand Legacy Awards 2026 (High Level Competition) at Sri Eshwar College of Engineering',
+    date: '2026',
+    type: 'award',
+    image: '/achievements/High Level Competition.jpeg',
+  },
+  {
     id: 'leetcode',
     title: 'LeetCode Rating 1928',
     description: 'Top 10% globally | 700+ problems solved',
