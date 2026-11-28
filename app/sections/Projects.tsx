@@ -6,7 +6,7 @@ import { FiGithub, FiExternalLink, FiCode } from 'react-icons/fi';
 import { projects } from '@/app/lib/data';
 import Button from '@/app/components/ui/Button';
 
-const categories = ['All', 'fullstack', 'ecommerce', 'ai'];
+const categories = ['All', 'fullstack', 'ai'];
 
 export default function Projects() {
   const [filter, setFilter] = useState('All');
@@ -108,7 +108,7 @@ export default function Projects() {
 
                   {/* Key Features */}
                   <ul className="space-y-2 text-sm text-dark-textMuted mb-6">
-                    {project.features.slice(0, 3).map(feature => (
+                    {project.features.slice(0, 4).map(feature => (
                       <li key={feature} className="flex items-start gap-2">
                         <span className="text-dark-accent mt-0.5">▹</span>
                         {feature}

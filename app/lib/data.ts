@@ -69,75 +69,70 @@ export const skills: Skill[] = [
 
 export const projects: Project[] = [
   {
-    id: 'tourism-platform',
-    title: 'Tourism Recommendation Platform',
-    description: 'AI-powered travel recommendation system using microservices architecture',
-    longDescription: 'Built a comprehensive tourism platform that suggests destinations based on user preferences using machine learning. Implemented microservices for user auth, place management, and AI recommendations.',
-    techStack: ['React', 'Node.js', 'Express', 'MongoDB', 'Python', 'REST APIs'],
+    id: 'campusos',
+    title: 'CampusOS',
+    description: 'Campus placement platform with 9 API modules, 17 database models, and role-based access control',
+    longDescription: 'Built a campus placement platform with 9 API modules, 17 database models, and role-based access control. Implemented JWT authentication, Google OAuth, and secure refresh-token rotation alongside mentorship and placement workflows.',
+    techStack: ['Next.js', 'TypeScript', 'Express.js', 'Prisma', 'PostgreSQL'],
     features: [
-      'AI-based destination recommendations',
-      'Microservices architecture with API gateway',
-      'Secure JWT authentication',
-      'User preference tracking',
-      'Real-time place recommendations'
+      '9 API modules, 17 database models, and role-based access control',
+      'JWT authentication, Google OAuth, and secure refresh-token rotation',
+      'Mentorship and placement workflows with cloud uploads and CSV exports',
+      'Automated testing with Vitest, Supertest, and Playwright (26 test cases/specs)'
     ],
     challenges: [
-      'Service-to-service communication optimization',
-      'ML model integration with Node.js backend',
-      'Scalable architecture design'
+      'Designing role-based access control across 17 relational models',
+      'Implementing secure refresh-token rotation with JWT and Google OAuth',
+      'End-to-end automated testing across API and browser workflows'
     ],
-    githubUrl: 'https://github.com/sagarkumarpatel/Tourist_Ai',
-    liveUrl: 'https://tourist-ai-4.onrender.com/',
-    images: ['/projects/Screenshot 2026-08-25 222809.png', '/projects/tourism-2.jpg'],
+    githubUrl: 'https://github.com/sagarkumarpatel',
+    images: [],
     year: 2026,
     category: 'fullstack'
   },
   {
-    id: 'video-conferencing',
-    title: 'Real-Time Video Conferencing Platform',
-    description: 'WebRTC-based video conferencing with real-time chat and room management',
-    longDescription: 'Developed a full-stack video conferencing app with peer-to-peer video/audio, live chat, and secure room management.',
-    techStack: ['ReactJS', 'Node.js', 'Socket.io', 'WebRTC', 'MongoDB'],
+    id: 'ridealert',
+    title: 'RideAlert',
+    description: 'On-device driver safety system detecting drowsiness and accidents using ML Kit and sensor fusion',
+    longDescription: 'Built an on-device driver safety system detecting drowsiness and accidents using ML Kit and sensor fusion. Implemented offline telemetry sync with encrypted storage and GPS fallback, backed by a multi-tenant Socket.io backend and fleet dashboard.',
+    techStack: ['Node.js', 'TypeScript', 'Prisma', 'PostgreSQL', 'React', 'ML Kit', 'Kotlin', 'Android'],
     features: [
-      'Peer-to-peer video/audio streaming',
-      'Real-time chat messaging',
-      'Dynamic meeting rooms with unique codes',
-      'User authentication with bcrypt',
-      'Screen sharing support'
+      'On-device drowsiness and accident detection using ML Kit and sensor fusion',
+      'Offline telemetry sync with encrypted storage and GPS fallback',
+      'Multi-tenant backend with JWT authentication and real-time Socket.io updates',
+      'Fleet dashboard with live alerts, fatigue analytics, and incident mapping'
     ],
     challenges: [
-      'WebRTC signaling implementation',
-      'Real-time synchronization across peers',
-      'Handling network disconnections'
+      'Real-time on-device ML Kit inference combined with sensor fusion',
+      'Reliable offline telemetry sync with encrypted local storage and GPS fallback',
+      'Multi-tenant live alerting and incident mapping over Socket.io'
     ],
-    githubUrl: 'https://github.com/sagarkumarpatel/LTalk',
-    liveUrl: 'https://ltalkfrontend.onrender.com/',
-    images: ['/projects/video-1.jpg', '/projects/video-2.jpg'],
+    githubUrl: 'https://github.com/sagarkumarpatel',
+    images: [],
     year: 2026,
     category: 'fullstack'
   },
   {
-    id: 'saree-store',
-    title: 'Saree Store E-Commerce Platform',
-    description: 'Full-featured e-commerce platform with admin dashboard and inventory management',
-    longDescription: 'Built an online saree store with complete product catalog, shopping cart, checkout flow, and role-based admin panel.',
-    techStack: ['Node.js', 'Express', 'MongoDB', 'EJS', 'Passport', 'Cloudinary'],
+    id: 'contentforge-ai',
+    title: 'ContentForge-AI',
+    description: '8-agent AI content pipeline with tiered LLM routing, web research, and real-time log streaming',
+    longDescription: 'Built an 8-agent AI content pipeline with tiered LLM routing and web research. Implemented real-time agent log streaming using FastAPI, SSE, and Next.js, resilient retry/rate-limit handling, and an approval-based publishing workflow with Discord integration.',
+    techStack: ['Python', 'FastAPI', 'CrewAI', 'Next.js', 'TypeScript'],
     features: [
-      'Product catalog with image uploads',
-      'Shopping cart and checkout',
-      'Admin dashboard with role-based access',
-      'Order management system',
-      'Secure session-based authentication'
+      '8-agent AI content pipeline with tiered LLM routing and web research',
+      'Real-time agent log streaming using FastAPI, SSE, and Next.js',
+      'Retry handling, rate-limit recovery, and malformed JSON parsing',
+      'Approval-based publishing workflow with Discord integration and AI-generated cover images'
     ],
     challenges: [
-      'Implementing role-based access control',
-      'Optimizing image uploads with Cloudinary',
-      'Building responsive admin interface'
+      'Orchestrating an 8-agent pipeline with tiered LLM routing',
+      'Streaming live agent logs reliably with FastAPI and Server-Sent Events',
+      'Handling rate-limit recovery, retries, and malformed JSON outputs'
     ],
-    githubUrl: 'https://github.com/sagarkumarpatel/Saree-e-commerce',
-    images: ['/projects/saree-1.jpg', '/projects/saree-2.jpg'],
+    githubUrl: 'https://github.com/sagarkumarpatel',
+    images: [],
     year: 2025,
-    category: 'ecommerce'
+    category: 'ai'
   }
 ];
 
