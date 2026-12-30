@@ -45,10 +45,10 @@ export default function About() {
           <div className="space-y-4">
             <h3 className="font-mono text-sm font-medium text-[var(--ink)]">Who am I?</h3>
             <p className="text-base leading-relaxed text-[var(--ink-muted)]">
-              I&apos;m a passionate Full Stack Developer and AI enthusiast currently pursuing my
-              Bachelor&apos;s in Engineering at Sri Eshwar College of Engineering, Coimbatore.
-              With a strong foundation in computer science and a knack for building scalable
-              web applications, I strive to create impactful solutions that solve real-world problems.
+              I&apos;m a Full-Stack Developer who enjoys solving complex problems and turning
+              ideas into reliable, real-world applications. I focus on building secure,
+              scalable systems and exploring how AI can make software smarter and more
+              impactful.
             </p>
             <p className="text-base leading-relaxed text-[var(--ink-muted)]">
               My journey in tech started with competitive programming, where I achieved a
@@ -65,9 +65,8 @@ export default function About() {
             </h4>
             <p className="text-sm leading-relaxed text-[var(--ink-muted)]">
               To leverage my full-stack development skills and problem-solving expertise
-              in a challenging software engineering role at a product-based company,
-              where I can contribute to building innovative solutions and grow as a
-              technologist.
+              in a challenging software engineering role where I can contribute to building
+              reliable, innovative solutions and continuously grow as a technologist.
             </p>
           </div>
         </motion.div>

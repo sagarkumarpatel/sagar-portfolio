@@ -1,69 +1,102 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import {
-  FiArrowUpRight,
   FiDownload,
   FiGithub,
   FiLinkedin,
   FiMail,
-  FiMapPin,
 } from 'react-icons/fi';
-import { codingStats, personalInfo, education } from '@/app/lib/data';
+import { education, personalInfo } from '@/app/lib/data';
+
+function getISTTime(): string {
+  const now = new Date();
+  const formatted = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Kolkata',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+  }).format(now);
+  return `${formatted} IST`;
+}
 
 export default function Hero() {
+  const [localTime, setLocalTime] = useState<string>('--:--:-- IST');
+
+  useEffect(() => {
+    setLocalTime(getISTTime());
+    const interval = setInterval(() => {
+      setLocalTime(getISTTime());
+    }, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const currentEdu = education[0];
+  const studyingLabel = currentEdu
+    ? `B.E., ${currentEdu.startDate}–${currentEdu.endDate}`
+    : 'B.E., 2024–2028';
+
   return (
     <section aria-label="Introduction" className="pt-6 sm:pt-8">
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-12 xl:gap-4">
-        {/* Main Feature Tile */}
+        {/* Main Left Feature Tile */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="tile-feature flex flex-col justify-between gap-6 lg:col-span-8"
+          className="tile-feature flex flex-col justify-between gap-8 lg:col-span-8"
         >
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_220px] lg:items-start lg:gap-x-6 xl:grid-cols-[minmax(0,1fr)_260px] xl:gap-x-8">
-            <div className="space-y-5">
-              {/* Availability Pill */}
-              <div className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-[var(--line)] bg-[var(--tile-sunk)] px-3.5 py-1.5 font-mono text-xs text-[var(--ink)]">
-                <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span>Available for opportunities</span>
-              </div>
+          {/* Top Row: Display Name + Right Meta Stack */}
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,1fr)_240px] md:items-start md:gap-8">
+            <h1 className="font-display text-[clamp(3.25rem,7.2vw,6.25rem)] leading-[0.94] tracking-tight text-[var(--ink)]">
+              {personalInfo.name}
+            </h1>
 
-              {/* Display Serif Name */}
-              <h1 className="font-display text-[clamp(3rem,6.5vw,5.25rem)] leading-[0.95] tracking-tight text-[var(--ink)]">
-                {personalInfo.name}
-              </h1>
-
-              {/* Role & Intro */}
-              <div className="space-y-2.5">
-                <p className="font-mono text-sm font-medium text-[var(--accent)]">
-                  {personalInfo.title}
-                </p>
-                <p className="max-w-[54ch] text-base leading-relaxed text-[var(--ink-muted)]">
-                  {personalInfo.shortIntro}
-                </p>
+            {/* Right-aligned Meta Stack (matches reference Image 3) */}
+            <dl className="flex flex-col divide-y divide-[var(--line-soft)] font-mono md:text-right">
+              <div className="pb-3.5">
+                <dt className="text-xs text-[var(--ink-muted)]">Local time</dt>
+                <dd className="mt-1 text-sm font-medium text-[var(--ink)] tabular-nums">
+                  {localTime}
+                </dd>
               </div>
-            </div>
-
-            {/* Profile Photo Frame */}
-            <div className="mx-auto w-48 sm:w-56 lg:mx-0 lg:w-full">
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[var(--radius-standard)] border-[1.5px] border-[var(--line)] bg-[var(--tile-sunk)] shadow-[4px_4px_0_0_var(--line)]">
-                <Image
-                  src="/sagarkumar.png"
-                  alt={personalInfo.name}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 224px, 260px"
-                  className="object-cover"
-                />
+              <div className="py-3.5">
+                <dt className="text-xs text-[var(--ink-muted)]">Studying</dt>
+                <dd className="mt-1 text-sm font-medium text-[var(--ink)] tabular-nums">
+                  {studyingLabel}
+                </dd>
               </div>
-            </div>
+              <div className="py-3.5">
+                <dt className="text-xs text-[var(--ink-muted)]">Focus</dt>
+                <dd className="mt-1 text-sm font-medium text-[var(--ink)] leading-snug">
+                  Full-Stack, Scalable Systems, AI
+                </dd>
+              </div>
+              <div className="pt-3.5">
+                <dt className="text-xs text-[var(--ink-muted)]">Availability</dt>
+                <dd className="mt-1 inline-flex items-center gap-2 text-sm font-medium text-[var(--ink)]">
+                  <span className="h-2.5 w-2.5 rounded-full bg-[var(--accent)]" />
+                  <span>Open to opportunities</span>
+                </dd>
+              </div>
+            </dl>
           </div>
 
-          {/* CTA Buttons Row */}
-          <div className="flex flex-wrap items-center gap-3 border-t border-[var(--line-soft)] pt-5">
+          {/* Middle: Role & Bio Summary */}
+          <div className="space-y-3">
+            <p className="font-mono text-xs uppercase tracking-wider text-[var(--accent)]">
+              {personalInfo.title}
+            </p>
+            <p className="max-w-[56ch] text-base leading-relaxed text-[var(--ink-muted)] sm:text-lg">
+              {personalInfo.shortIntro}
+            </p>
+          </div>
+
+          {/* Bottom: CTA Buttons */}
+          <div className="flex flex-wrap items-center gap-3 pt-1">
             <a
               href={personalInfo.resumeUrl}
               target="_blank"
@@ -101,103 +134,24 @@ export default function Hero() {
           </div>
         </motion.div>
 
-        {/* Right Side Stacked Bento Tiles */}
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-4 lg:grid-cols-1 xl:gap-4">
-          {/* Inverse Quick Stats Tile */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="tile-inverse flex flex-col justify-between gap-5"
-          >
-            <div className="flex items-center justify-between font-mono text-xs text-[var(--inverse-muted)]">
-              <span>SNAPSHOT</span>
-              <span>2026</span>
-            </div>
-
-            <div className="grid grid-cols-2 gap-4 font-mono">
-              <div>
-                <div className="text-3xl font-semibold text-[var(--accent)] tabular-nums">
-                  {codingStats.leetcodeRating}
-                </div>
-                <div className="mt-0.5 text-xs text-[var(--inverse-muted)]">
-                  LeetCode ({codingStats.leetcodeRank})
-                </div>
-              </div>
-              <div>
-                <div className="text-3xl font-semibold text-[var(--inverse-ink)] tabular-nums">
-                  {codingStats.leetcodeProblems}+
-                </div>
-                <div className="mt-0.5 text-xs text-[var(--inverse-muted)]">
-                  LC Solved
-                </div>
-              </div>
-              <div>
-                <div className="text-2xl font-semibold text-[var(--inverse-ink)] tabular-nums">
-                  {codingStats.skillrackProblems}+
-                </div>
-                <div className="mt-0.5 text-xs text-[var(--inverse-muted)]">
-                  SkillRack Solved
-                </div>
-              </div>
-              <div>
-                <div className="text-2xl font-semibold text-[var(--inverse-ink)] tabular-nums">
-                  {codingStats.hackathonWins}
-                </div>
-                <div className="mt-0.5 text-xs text-[var(--inverse-muted)]">
-                  Hackathon Wins
-                </div>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Meta & Quick Links Tile */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-            className="tile flex flex-col justify-between gap-4"
-          >
-            <div className="space-y-3">
-              <div className="flex items-center gap-2 font-mono text-xs text-[var(--ink-muted)]">
-                <FiMapPin className="text-[var(--accent)]" size={14} />
-                <span>{personalInfo.location}</span>
-              </div>
-              <div>
-                <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
-                  Education
-                </p>
-                <p className="mt-1 text-sm font-medium text-[var(--ink)]">
-                  {education[0]?.institution}
-                </p>
-                <p className="font-mono text-xs text-[var(--ink-muted)]">
-                  {education[0]?.degree} · {education[0]?.startDate}–{education[0]?.endDate}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap gap-2 border-t border-[var(--line-soft)] pt-4">
-              <a
-                href="#work"
-                className="chip hover:border-[var(--line)] hover:bg-[var(--accent)] hover:text-[var(--on-accent)] transition-colors"
-              >
-                Selected work <FiArrowUpRight size={11} />
-              </a>
-              <a
-                href="#problem-solving"
-                className="chip hover:border-[var(--line)] hover:bg-[var(--accent)] hover:text-[var(--on-accent)] transition-colors"
-              >
-                LeetCode <FiArrowUpRight size={11} />
-              </a>
-              <a
-                href="#contact"
-                className="chip hover:border-[var(--line)] hover:bg-[var(--accent)] hover:text-[var(--on-accent)] transition-colors"
-              >
-                Contact <FiArrowUpRight size={11} />
-              </a>
-            </div>
-          </motion.div>
-        </div>
+        {/* Right Side: Single Portrait Image Card */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+          className="tile-feature flex items-stretch justify-center p-4 sm:p-5 lg:col-span-4"
+        >
+          <div className="relative min-h-[360px] w-full overflow-hidden rounded-[var(--radius-standard)] border-[1.5px] border-[var(--line)] bg-[var(--tile-sunk)] lg:min-h-full">
+            <Image
+              src="/sagarkumar.png"
+              alt={personalInfo.name}
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 400px"
+              className="object-cover object-top"
+            />
+          </div>
+        </motion.div>
       </div>
     </section>
   );

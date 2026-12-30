@@ -10,6 +10,7 @@ const instrumentSerif = Instrument_Serif({
   weight: '400',
   variable: '--font-display',
   display: 'swap',
+  adjustFontFallback: false,
 });
 
 const dmSans = DM_Sans({

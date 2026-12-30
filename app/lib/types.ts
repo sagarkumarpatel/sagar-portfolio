@@ -1,6 +1,5 @@
 export interface Skill {
   name: string;
-  level: number; // 1-100
   icon?: string;
   category: SkillCategory;
 }
@@ -11,7 +10,8 @@ export type SkillCategory =
   | 'backend' 
   | 'databases' 
   | 'tools' 
-  | 'core';
+  | 'core'
+  | 'aiml';
 
 export interface Project {
   id: string;

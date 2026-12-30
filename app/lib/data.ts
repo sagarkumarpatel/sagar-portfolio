@@ -3,7 +3,7 @@ import { Project, Experience, Education, Achievement, Skill } from './types';
 export const personalInfo = {
   name: 'Sagar Kumar Patel',
   title: 'Full Stack Developer & AI Enthusiast',
-  shortIntro: 'Building scalable web applications with modern tech stack. Passionate about AI-driven solutions and microservices architecture.',
+  shortIntro: "I'm a Full-Stack Developer who enjoys solving complex problems and turning ideas into reliable, real-world applications. I focus on building secure, scalable systems and exploring how AI can make software smarter and more impactful.",
   email: 'sagarkumarpatel018@gmail.com',
   location: 'Coimbatore, India',
   resumeUrl: 'https://drive.google.com/file/d/1dOjvoDcdc2vHrb8sGHfI001kNu60mY0y/view?usp=drive_link',
@@ -26,45 +26,58 @@ export const codingStats = {
 
 export const skills: Skill[] = [
   // Programming Languages
-  { name: 'C/C++', level: 85, category: 'languages' },
-  { name: 'Java', level: 80, category: 'languages' },
-  { name: 'JavaScript', level: 90, category: 'languages' },
-  { name: 'Python', level: 85, category: 'languages' },
-  { name: 'TypeScript', level: 85, category: 'languages' },
+  { name: 'C/C++', category: 'languages' },
+  { name: 'Java', category: 'languages' },
+  { name: 'JavaScript', category: 'languages' },
+  { name: 'Python', category: 'languages' },
+  { name: 'TypeScript', category: 'languages' },
+  { name: 'SQL', category: 'languages' },
 
   // Frontend
-  { name: 'React.js', level: 88, category: 'frontend' },
-  { name: 'Next.js', level: 85, category: 'frontend' },
-  { name: 'Tailwind CSS', level: 90, category: 'frontend' },
-  { name: 'Bootstrap', level: 85, category: 'frontend' },
-  { name: 'EJS', level: 80, category: 'frontend' },
+  { name: 'React.js', category: 'frontend' },
+  { name: 'Next.js', category: 'frontend' },
+  { name: 'Tailwind CSS', category: 'frontend' },
+  { name: 'Bootstrap', category: 'frontend' },
 
   // Backend
-  { name: 'Node.js', level: 88, category: 'backend' },
-  { name: 'Express.js', level: 90, category: 'backend' },
-  { name: 'REST APIs', level: 92, category: 'backend' },
-  { name: 'Socket.io', level: 85, category: 'backend' },
-  { name: 'WebRTC', level: 80, category: 'backend' },
+  { name: 'Node.js', category: 'backend' },
+  { name: 'Express.js', category: 'backend' },
+  { name: 'REST APIs', category: 'backend' },
+  { name: 'GraphQL', category: 'backend' },
+  { name: 'Prisma', category: 'backend' },
+  { name: 'JWT', category: 'backend' },
+  { name: 'Socket.io', category: 'backend' },
+  { name: 'WebRTC', category: 'backend' },
 
   // Databases
-  { name: 'MongoDB', level: 88, category: 'databases' },
-  { name: 'PostgreSQL', level: 80, category: 'databases' },
-  { name: 'MySQL', level: 85, category: 'databases' },
+  { name: 'MongoDB', category: 'databases' },
+  { name: 'PostgreSQL', category: 'databases' },
+  { name: 'MySQL', category: 'databases' },
+  { name: 'Neon', category: 'databases' },
 
   // Tools
-  { name: 'Git/GitHub', level: 90, category: 'tools' },
-  { name: 'Docker', level: 75, category: 'tools' },
-  { name: 'GitHub Actions', level: 80, category: 'tools' },
-  { name: 'AWS', level: 70, category: 'tools' },
-  { name: 'Postman', level: 88, category: 'tools' },
+  { name: 'Git/GitHub', category: 'tools' },
+  { name: 'Docker', category: 'tools' },
+  { name: 'GitHub Actions', category: 'tools' },
+  { name: 'AWS', category: 'tools' },
+  { name: 'Postman', category: 'tools' },
 
   // Core CS
-  { name: 'Data Structures & Algorithms', level: 90, category: 'core' },
-  // { name: 'Algorithms', level: 88, category: 'core' },
-  { name: 'OOP', level: 92, category: 'core' },
-  { name: 'DBMS', level: 85, category: 'core' },
-  { name: 'Computer Networks', level: 80, category: 'core' },
-  { name: 'OS', level: 78, category: 'core' },
+  { name: 'Data Structures & Algorithms', category: 'core' },
+  { name: 'OOP', category: 'core' },
+  { name: 'DBMS', category: 'core' },
+  { name: 'Computer Networks', category: 'core' },
+  { name: 'OS', category: 'core' },
+
+  // AI and ML
+  { name: 'GeminiAPI', category: 'aiml' },
+  { name: 'GroqAPI', category: 'aiml' },
+  { name: 'CrewAI', category: 'aiml' },
+  { name: 'Agentic AI', category: 'aiml' },
+  { name: 'Prompt Engineering', category: 'aiml' },
+  { name: 'scikit-learn', category: 'aiml' },
+  { name: 'XGBoost', category: 'aiml' },
+  { name: 'SHAP', category: 'aiml' },
 ];
 
 export const projects: Project[] = [

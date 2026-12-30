@@ -47,7 +47,7 @@ export default function ProblemSolving() {
       .then((json: LeetCodeDashboardData | null) => {
         if (active && json) setLc(json);
       })
-      .catch(() => {})
+      .catch(() => { })
       .finally(() => {
         if (active) setLoading(false);
       });

@@ -6,7 +6,15 @@ import {
   FaNetworkWired,
   FaServer,
   FaMicrochip,
+  FaRobot,
+  FaUsers,
+  FaProjectDiagram,
+  FaChartBar,
+  FaDatabase,
+  FaBolt,
 } from 'react-icons/fa';
+import { FiMessageSquare } from 'react-icons/fi';
+import { HiSparkles } from 'react-icons/hi';
 import {
   SiCplusplus,
   SiJavascript,
@@ -27,8 +35,12 @@ import {
   SiGithubactions,
   SiSocketdotio,
   SiWebrtc,
+  SiGraphql,
+  SiPrisma,
+  SiJsonwebtokens,
   SiCodeblocks,
   SiLeetcode,
+  SiScikitlearn,
 } from 'react-icons/si';
 import { DiCodeBadge } from 'react-icons/di';
 import { skills } from '@/app/lib/data';
@@ -40,19 +52,23 @@ const skillIcons: Record<string, any> = {
   JavaScript: SiJavascript,
   Python: SiPython,
   TypeScript: SiTypescript,
+  SQL: FaDatabase,
   'React.js': SiReact,
   'Next.js': SiNextdotjs,
   'Tailwind CSS': SiTailwindcss,
   Bootstrap: SiBootstrap,
-  EJS: SiReact,
   'Node.js': SiNodedotjs,
   'Express.js': SiExpress,
   'REST APIs': DiCodeBadge,
+  GraphQL: SiGraphql,
+  Prisma: SiPrisma,
+  JWT: SiJsonwebtokens,
   'Socket.io': SiSocketdotio,
   WebRTC: SiWebrtc,
   MongoDB: SiMongodb,
   PostgreSQL: SiPostgresql,
   MySQL: SiMysql,
+  Neon: FaBolt,
   'Git/GitHub': SiGit,
   Docker: SiDocker,
   'GitHub Actions': SiGithubactions,
@@ -63,15 +79,24 @@ const skillIcons: Record<string, any> = {
   OS: FaMicrochip,
   'Computer Networks': FaNetworkWired,
   'Data Structures & Algorithms': SiLeetcode,
+  GeminiAPI: HiSparkles,
+  GroqAPI: FaMicrochip,
+  CrewAI: FaUsers,
+  'Agentic AI': FaRobot,
+  'Prompt Engineering': FiMessageSquare,
+  'scikit-learn': SiScikitlearn,
+  XGBoost: FaProjectDiagram,
+  SHAP: FaChartBar,
 };
 
-const categoryMeta: { key: SkillCategory; title: string; colSpan: string }[] = [
-  { key: 'languages', title: 'Languages', colSpan: 'lg:col-span-4' },
-  { key: 'frontend', title: 'Frontend', colSpan: 'lg:col-span-4' },
-  { key: 'backend', title: 'Backend', colSpan: 'lg:col-span-4' },
-  { key: 'databases', title: 'Databases', colSpan: 'lg:col-span-4' },
-  { key: 'tools', title: 'Cloud & DevOps Tools', colSpan: 'lg:col-span-4' },
-  { key: 'core', title: 'Core CS', colSpan: 'lg:col-span-4' },
+const categoryMeta: { key: SkillCategory; title: string; colSpan: string; gridClass: string }[] = [
+  { key: 'languages', title: 'Languages', colSpan: 'lg:col-span-6', gridClass: 'grid-cols-2 sm:grid-cols-3' },
+  { key: 'frontend', title: 'Frontend', colSpan: 'lg:col-span-6', gridClass: 'grid-cols-2 sm:grid-cols-3' },
+  { key: 'backend', title: 'Backend', colSpan: 'lg:col-span-6', gridClass: 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4' },
+  { key: 'databases', title: 'Databases', colSpan: 'lg:col-span-6', gridClass: 'grid-cols-2 sm:grid-cols-4' },
+  { key: 'tools', title: 'Cloud & DevOps Tools', colSpan: 'lg:col-span-6', gridClass: 'grid-cols-2 sm:grid-cols-3' },
+  { key: 'core', title: 'Core CS', colSpan: 'lg:col-span-6', gridClass: 'grid-cols-2 sm:grid-cols-3' },
+  { key: 'aiml', title: 'AI and ML', colSpan: 'lg:col-span-12', gridClass: 'grid-cols-2 sm:grid-cols-4' },
 ];
 
 export default function Skills() {
@@ -86,13 +111,13 @@ export default function Skills() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-12 xl:gap-4">
-        {categoryMeta.map(({ key, title, colSpan }) => {
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-12 xl:gap-4">
+        {categoryMeta.map(({ key, title, colSpan, gridClass }) => {
           const categorySkills = skills.filter((s) => s.category === key);
           if (categorySkills.length === 0) return null;
 
           return (
-            <div key={key} className={`tile flex flex-col gap-4 ${colSpan}`}>
+            <div key={key} className={`tile flex flex-col gap-5 ${colSpan}`}>
               <div className="flex items-center justify-between border-b border-[var(--line-soft)] pb-3">
                 <h3 className="font-mono text-sm font-medium text-[var(--ink)]">{title}</h3>
                 <span className="font-mono text-xs text-[var(--ink-muted)] tabular-nums">
@@ -100,19 +125,17 @@ export default function Skills() {
                 </span>
               </div>
 
-              <div className="flex flex-wrap gap-2">
+              <div className={`grid gap-3 ${gridClass}`}>
                 {categorySkills.map((skill) => {
                   const Icon = skillIcons[skill.name] || DiCodeBadge;
                   return (
                     <div
                       key={skill.name}
-                      title={`${skill.name} — ${skill.level}% proficiency`}
-                      className="group relative inline-flex items-center gap-2 rounded-full border-[1.5px] border-[var(--line)] bg-[var(--tile-sunk)] px-3 py-1.5 text-xs font-medium text-[var(--ink)] transition-all duration-150 hover:-translate-x-[1px] hover:-translate-y-[1px] hover:bg-[var(--tile)] hover:shadow-[2px_2px_0_0_var(--line)]"
+                      className="group flex min-h-[104px] flex-col items-center justify-center gap-2.5 rounded-[14px] border border-[var(--line-soft)] bg-[var(--tile-sunk)] px-3 py-4 text-center transition-all duration-150 hover:-translate-x-[1px] hover:-translate-y-[1px] hover:border-[var(--line)] hover:bg-[var(--tile)] hover:shadow-[3px_3px_0_0_var(--line)]"
                     >
-                      <Icon className="text-sm text-[var(--accent)] shrink-0" />
-                      <span>{skill.name}</span>
-                      <span className="font-mono text-[10px] text-[var(--ink-muted)] tabular-nums">
-                        {skill.level}%
+                      <Icon className="text-2xl text-[var(--accent)] transition-transform duration-150 group-hover:scale-110 shrink-0" />
+                      <span className="text-sm font-medium leading-snug text-[var(--ink)]">
+                        {skill.name}
                       </span>
                     </div>
                   );
