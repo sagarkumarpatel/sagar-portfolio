@@ -238,6 +238,14 @@ export const achievements: Achievement[] = [
     image: '/achievements/High Level Competition.jpeg',
   },
   {
+    id: 'adobe-hackathon',
+    title: 'Adobe University Hackathon (Top 416 of 31,000+ teams)',
+    description: 'Adobe | Cleared 2 rounds.',
+    date: '2026',
+    type: 'hackathon',
+    image: '/achievements/Abobe.jpg',
+  },
+  {
     id: 'leetcode',
     title: 'LeetCode Rating 1928',
     description: 'Top 10% globally | 700+ problems solved',
