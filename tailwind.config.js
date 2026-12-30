@@ -1,55 +1,63 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  // CRITICAL: Enable dark mode with class strategy
-  darkMode: 'class',  
-  
-  // 1. Tell Tailwind where to look for your CSS classes
+  darkMode: 'class',
+
   content: [
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/**/*.{js,ts,jsx,tsx,mdx}", // Include this if you have a src folder
+    "./src/**/*.{js,ts,jsx,tsx,mdx}",
   ],
-  
+
   theme: {
     extend: {
-      // 2. Map the shadcn/ui custom variable so "border-border" works
+      fontFamily: {
+        display: ['var(--font-display)', 'Georgia', 'serif'],
+        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-mono)', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+      },
       colors: {
-        border: "hsl(var(--border) / <alpha-value>)",
-        input: "hsl(var(--input) / <alpha-value>)",
-        ring: "hsl(var(--ring) / <alpha-value>)",
-        background: "hsl(var(--background) / <alpha-value>)",
-        foreground: "hsl(var(--foreground) / <alpha-value>)",
+        bg: "var(--bg)",
+        tile: "var(--tile)",
+        'tile-sunk': "var(--tile-sunk)",
+        ink: "var(--ink)",
+        'ink-muted': "var(--ink-muted)",
+        line: "var(--line)",
+        'line-soft': "var(--line-soft)",
+        accent: "var(--accent)",
+        'on-accent': "var(--on-accent)",
+        'inverse-bg': "var(--inverse-bg)",
+        'inverse-ink': "var(--inverse-ink)",
+        'inverse-muted': "var(--inverse-muted)",
+        // Preserved semantic aliases for backward compatibility
         dark: {
-          bg: "var(--theme-bg)",
-          card: "var(--theme-card)",
-          accent: "var(--theme-accent)",
-          accentHover: "var(--theme-accent-hover)",
-          textMain: "var(--theme-text-main)",
-          textMuted: "var(--theme-text-muted)",
-          borderGlow: "var(--theme-border-glow)",
-        }
+          bg: "var(--bg)",
+          card: "var(--tile)",
+          accent: "var(--accent)",
+          accentHover: "var(--accent)",
+          textMain: "var(--ink)",
+          textMuted: "var(--ink-muted)",
+          borderGlow: "var(--line-soft)",
+        },
+      },
+      boxShadow: {
+        hard: 'var(--shadow-hard)',
+        'hard-sm': '3px 3px 0 0 var(--line)',
       },
       animation: {
-        // Your existing animations (kept exactly as they were)
-        'gradient': 'gradient 3s ease infinite',
-        'float': 'float 6s ease-in-out infinite',
-        
-        // NEW: Added for the Hero component background
-        'blob': 'blob 7s infinite', 
+        gradient: 'gradient 3s ease infinite',
+        float: 'float 6s ease-in-out infinite',
+        blob: 'blob 7s infinite',
       },
       keyframes: {
-        // Your existing keyframes
         gradient: {
           '0%, 100%': { backgroundPosition: '0% 50%' },
           '50%': { backgroundPosition: '100% 50%' },
         },
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-20px)' },
+          '50%': { transform: 'translateY(-12px)' },
         },
-        
-        // NEW: Added for the Hero component background
         blob: {
           '0%': { transform: 'translate(0px, 0px) scale(1)' },
           '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
@@ -60,4 +68,4 @@ module.exports = {
     },
   },
   plugins: [],
-}
+};

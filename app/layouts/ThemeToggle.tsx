@@ -1,6 +1,5 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import { FiSun, FiMoon } from 'react-icons/fi';
 import { useTheme } from '@/app/components/ui/ThemProvider';
 
@@ -8,31 +7,14 @@ export default function ThemeToggle() {
   const { theme, toggleTheme } = useTheme();
 
   return (
-    <motion.button
-      whileTap={{ scale: 0.9 }}
-      whileHover={{ scale: 1.05 }}
+    <button
+      type="button"
       onClick={toggleTheme}
-      className="relative p-2 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 transition-colors"
-      aria-label="Toggle theme"
+      aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+      title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+      className="inline-flex h-9 w-9 items-center justify-center rounded-full border-[1.5px] border-[var(--line)] bg-[var(--tile-sunk)] text-[var(--ink)] transition-transform duration-150 hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-[2px_2px_0_0_var(--line)]"
     >
-      <motion.div
-        initial={false}
-        animate={{ rotate: theme === 'dark' ? 180 : 0 }}
-        transition={{ duration: 0.3 }}
-      >
-        {theme === 'dark' ? <FiSun size={20} /> : <FiMoon size={20} />}
-      </motion.div>
-      
-      {/* Ripple effect */}
-      <span className="absolute inset-0 rounded-lg pointer-events-none">
-        <motion.span
-          key={theme}
-          initial={{ scale: 0, opacity: 0.5 }}
-          animate={{ scale: 2, opacity: 0 }}
-          transition={{ duration: 0.5 }}
-          className="absolute inset-0 block rounded-lg bg-current"
-        />
-      </span>
-    </motion.button>
+      {theme === 'dark' ? <FiSun size={16} /> : <FiMoon size={16} />}
+    </button>
   );
 }

@@ -1,34 +1,29 @@
 import type { Metadata } from 'next';
-import { Inter, Space_Grotesk, Orbitron, Poppins } from 'next/font/google';
+import { Instrument_Serif, DM_Sans, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { Providers } from './providers';
 import Header from '@/app/layouts/Header';
 import Footer from '@/app/layouts/Footer';
 
-import { Plus_Jakarta_Sans } from 'next/font/google';
-
-const jakarta = Plus_Jakarta_Sans({ 
+const instrumentSerif = Instrument_Serif({
   subsets: ['latin'],
-  variable: '--font-jakarta',
+  weight: '400',
+  variable: '--font-display',
+  display: 'swap',
 });
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
-const spaceGrotesk = Space_Grotesk({ 
-  subsets: ['latin'], 
-  variable: '--font-space-grotesk' 
+const dmSans = DM_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-sans',
+  display: 'swap',
 });
 
-// Add these new fonts (they won't affect existing styles)
-const orbitron = Orbitron({ 
-  subsets: ['latin'], 
-  variable: '--font-orbitron',
-  weight: ['400', '500', '600', '700']
-});
-
-const poppins = Poppins({ 
-  subsets: ['latin'], 
-  variable: '--font-poppins',
-  weight: ['400', '500', '600', '700']
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-mono',
+  display: 'swap',
 });
 
 export const metadata: Metadata = {
@@ -37,7 +32,8 @@ export const metadata: Metadata = {
     default: 'Sagar Kumar Patel | Full Stack Developer',
     template: '%s | Sagar Patel',
   },
-  description: 'Full Stack Developer specializing in React, Node.js, and AI-driven applications. Winner of IIT Hyderabad Tech Expo 2026.',
+  description:
+    'Full Stack Developer specializing in React, Node.js, and AI-driven applications. Winner of IIT Hyderabad Tech Expo 2026.',
   keywords: [
     'Full Stack Developer',
     'React Developer',
@@ -98,11 +94,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${jakarta.variable} font-sans`}>
-      <body className={`${inter.variable} ${spaceGrotesk.variable} ${orbitron.variable} ${poppins.variable} font-sans`}>
+    <html
+      lang="en"
+      data-theme="light"
+      suppressHydrationWarning
+      className={`${instrumentSerif.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="font-sans antialiased min-h-screen flex flex-col">
         <Providers>
           <Header />
-          <main>{children}</main>
+          <main id="main-content" className="flex-1 mx-auto w-full max-w-[var(--container-max)] px-[var(--container-pad)]">
+            {children}
+          </main>
           <Footer />
         </Providers>
       </body>
