@@ -1,9 +1,47 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { FiArrowUpRight, FiAward, FiCode, FiTrendingUp } from 'react-icons/fi';
-import type { LeetCodeDashboardData } from '@/app/api/leetcode/route';
+import type { LeetCodeContributionDay, LeetCodeDashboardData } from '@/app/api/leetcode/route';
 import { codingStats, personalInfo } from '@/app/lib/data';
+
+const LC_LEVEL_STYLES: Record<number, string> = {
+  0: 'bg-[var(--tile-sunk)]',
+  1: 'bg-[#9be9a8] dark:bg-[#0e4429]',
+  2: 'bg-[#40c463] dark:bg-[#006d32]',
+  3: 'bg-[#30a14e] dark:bg-[#26a641]',
+  4: 'bg-[#216e39] dark:bg-[#39d353]',
+};
+
+const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+interface MonthGroup {
+  key: string;
+  label: string;
+  leadingEmpty: number;
+  days: LeetCodeContributionDay[];
+}
+
+function groupByMonth(contributions: LeetCodeContributionDay[]): MonthGroup[] {
+  const groups: MonthGroup[] = [];
+  for (const day of contributions) {
+    const key = day.date.slice(0, 7); // YYYY-MM
+    let current = groups[groups.length - 1];
+    if (!current || current.key !== key) {
+      const [year, month] = key.split('-').map(Number);
+      const firstDayWeekday = new Date(Date.UTC(year, month - 1, Number(day.date.slice(8, 10)))).getUTCDay();
+      current = {
+        key,
+        label: MONTH_NAMES[month - 1] || key,
+        leadingEmpty: firstDayWeekday,
+        days: [],
+      };
+      groups.push(current);
+    }
+    current.days.push(day);
+  }
+  return groups.length > 12 ? groups.slice(-12) : groups;
+}
 
 function DifficultyBar({
   label,
@@ -64,6 +102,10 @@ export default function ProblemSolving() {
   const contests = lc?.contestsAttended ?? 0;
   const totalSolved = lc?.totalSolved ?? codingStats.leetcodeProblems;
   const rankLabel = lc?.rankLabel ?? `${codingStats.leetcodeRank} global`;
+  const monthGroups = useMemo(
+    () => (lc?.contributions?.length ? groupByMonth(lc.contributions) : []),
+    [lc?.contributions]
+  );
 
   return (
     <section
@@ -245,6 +287,124 @@ export default function ProblemSolving() {
               IIT Hyderabad Tech Expo &amp; AIML Winner
             </span>
           </div>
+        </div>
+
+        {/* LeetCode Past-Year Submission Heatmap Card */}
+        <div className="tile flex flex-col justify-between gap-5 lg:col-span-12">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="space-y-1">
+              <h3 className="text-base font-medium text-[var(--ink)] flex flex-wrap items-baseline gap-1.5">
+                <span className="font-mono text-xl font-semibold tabular-nums">
+                  {loading ? '—' : (lc?.totalSubmissions ?? 0).toLocaleString()}
+                </span>
+                <span className="text-sm font-normal text-[var(--ink-muted)]">
+                  submissions in the past year
+                </span>
+              </h3>
+              <p className="font-mono text-xs text-[var(--ink-muted)] tabular-nums">
+                Total active days:{' '}
+                <strong className="text-[var(--ink)]">
+                  {loading ? '—' : lc?.totalActiveDays ?? 0}
+                </strong>
+                {' · '}
+                Max streak:{' '}
+                <strong className="text-[var(--ink)]">
+                  {loading ? '—' : lc?.streak ?? 0}
+                </strong>
+                {(lc?.currentStreak ?? 0) > 0 && (
+                  <>
+                    {' · '}
+                    Current streak:{' '}
+                    <strong className="text-[var(--ink)]">{lc?.currentStreak}</strong>
+                  </>
+                )}
+              </p>
+            </div>
+
+            <a
+              href={profileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 font-mono text-xs text-[var(--ink-muted)] hover:text-[var(--ink)]"
+            >
+              <span className="inline-flex items-center gap-1.5">
+                <span
+                  className={`h-2 w-2 rounded-full ${
+                    lc?.source === 'live' && monthGroups.length > 0
+                      ? 'bg-emerald-500'
+                      : 'bg-[var(--ink-muted)]'
+                  }`}
+                />
+                {loading
+                  ? 'fetching…'
+                  : lc?.source === 'live' && monthGroups.length > 0
+                    ? 'live'
+                    : 'snapshot'}
+              </span>
+              <FiArrowUpRight size={12} />
+            </a>
+          </div>
+
+          {loading ? (
+            <div className="h-[118px] w-full animate-pulse rounded-[var(--radius-media)] border border-[var(--line-soft)] bg-[var(--tile-sunk)]" />
+          ) : monthGroups.length > 0 ? (
+            <div className="space-y-3">
+              <div className="overflow-x-auto pb-1">
+                <div className="inline-flex items-end gap-2.5 lg:flex lg:w-full lg:justify-between">
+                  {monthGroups.map((group) => (
+                    <div key={group.key} className="flex flex-col items-center gap-1.5 shrink-0">
+                      <div className="grid grid-flow-col grid-rows-7 gap-[3px]">
+                        {Array.from({ length: group.leadingEmpty }).map((_, emptyIdx) => (
+                          <span
+                            key={`empty-${group.key}-${emptyIdx}`}
+                            className="block h-[11px] w-[11px]"
+                            aria-hidden="true"
+                          />
+                        ))}
+                        {group.days.map((day) => (
+                          <span
+                            key={day.date}
+                            title={`${day.count} submission${day.count === 1 ? '' : 's'} on ${day.date}`}
+                            className={`block h-[11px] w-[11px] rounded-[2px] border border-black/5 dark:border-white/5 ${LC_LEVEL_STYLES[day.level]}`}
+                          />
+                        ))}
+                      </div>
+                      <span className="font-mono text-[11px] text-[var(--ink-muted)]">
+                        {group.label}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-[var(--ink-muted)]">
+                <span>Hover any square for daily submissions</span>
+                <div className="flex items-center gap-1.5">
+                  <span>Less</span>
+                  {[0, 1, 2, 3, 4].map((lvl) => (
+                    <span
+                      key={lvl}
+                      className={`h-[10px] w-[10px] rounded-[2px] border border-black/5 dark:border-white/5 ${LC_LEVEL_STYLES[lvl]}`}
+                    />
+                  ))}
+                  <span>More</span>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div className="rounded-[var(--radius-media)] border border-dashed border-[var(--line-soft)] bg-[var(--tile-sunk)] p-6 text-center font-mono text-xs text-[var(--ink-muted)]">
+              Submission heatmap is temporarily unavailable. Visit{' '}
+              <a
+                href={profileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[var(--ink)] underline decoration-[var(--accent)] underline-offset-4"
+              >
+                leetcode.com/u/{username}
+              </a>
+              .
+            </div>
+          )}
         </div>
       </div>
     </section>

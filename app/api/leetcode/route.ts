@@ -4,6 +4,12 @@ import { codingStats, personalInfo } from '@/app/lib/data';
 
 export const revalidate = 3600; // Revalidate cached response every 1 hour
 
+export interface LeetCodeContributionDay {
+  date: string;
+  count: number;
+  level: 0 | 1 | 2 | 3 | 4;
+}
+
 export interface LeetCodeDashboardData {
   username: string;
   profileUrl: string;
@@ -22,7 +28,10 @@ export interface LeetCodeDashboardData {
   hardSolved: number;
   hardTotal: number;
   streak: number;
+  currentStreak: number;
   totalActiveDays: number;
+  totalSubmissions: number;
+  contributions: LeetCodeContributionDay[];
   source: 'live' | 'fallback';
   fetchedAt: string;
 }
@@ -43,6 +52,7 @@ const LEETCODE_GRAPHQL_QUERY = `
       userCalendar {
         streak
         totalActiveDays
+        submissionCalendar
       }
     }
     userContestRanking(username: $username) {
@@ -60,6 +70,105 @@ const LEETCODE_GRAPHQL_QUERY = `
     }
   }
 `;
+
+function toLevel(count: number, maxCount: number): 0 | 1 | 2 | 3 | 4 {
+  if (count <= 0) return 0;
+  if (maxCount <= 4) return Math.min(4, count) as 1 | 2 | 3 | 4;
+  const ratio = count / maxCount;
+  if (ratio <= 0.2) return 1;
+  if (ratio <= 0.45) return 2;
+  if (ratio <= 0.72) return 3;
+  return 4;
+}
+
+function parseSubmissionCalendar(raw: unknown): {
+  contributions: LeetCodeContributionDay[];
+  totalSubmissions: number;
+  currentStreak: number;
+  computedActiveDays: number;
+  computedMaxStreak: number;
+} {
+  let mapObj: Record<string, number> = {};
+  try {
+    if (typeof raw === 'string' && raw.trim()) {
+      mapObj = JSON.parse(raw);
+    } else if (raw && typeof raw === 'object') {
+      mapObj = raw as Record<string, number>;
+    }
+  } catch {
+    return {
+      contributions: [],
+      totalSubmissions: 0,
+      currentStreak: 0,
+      computedActiveDays: 0,
+      computedMaxStreak: 0,
+    };
+  }
+
+  // Normalize Unix-second timestamps into YYYY-MM-DD (UTC) counts
+  const dailyCounts = new Map<string, number>();
+  for (const [tsStr, val] of Object.entries(mapObj)) {
+    const ts = Number(tsStr);
+    const count = Number(val ?? 0);
+    if (!Number.isFinite(ts) || !Number.isFinite(count) || count <= 0) continue;
+    const isoDate = new Date(ts * 1000).toISOString().slice(0, 10);
+    dailyCounts.set(isoDate, (dailyCounts.get(isoDate) || 0) + count);
+  }
+
+  // Build exact past-365-day array ending today (UTC)
+  const now = new Date();
+  const todayUtc = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+  const rawDays: { date: string; count: number }[] = [];
+
+  for (let offset = 364; offset >= 0; offset -= 1) {
+    const d = new Date(todayUtc.getTime() - offset * 86_400_000);
+    const dateKey = d.toISOString().slice(0, 10);
+    rawDays.push({ date: dateKey, count: dailyCounts.get(dateKey) || 0 });
+  }
+
+  const positiveCounts = rawDays.filter((d) => d.count > 0).map((d) => d.count).sort((a, b) => a - b);
+  // Use 95th percentile cap so a single spike day doesn't wash out the whole year's green shades
+  const capIndex = positiveCounts.length > 0 ? Math.floor((positiveCounts.length - 1) * 0.95) : 0;
+  const scaleMax = positiveCounts.length > 0 ? Math.max(4, positiveCounts[capIndex]) : 4;
+
+  let totalSubmissions = 0;
+  let computedActiveDays = 0;
+  let computedMaxStreak = 0;
+  let running = 0;
+
+  const contributions: LeetCodeContributionDay[] = rawDays.map((day) => {
+    totalSubmissions += day.count;
+    if (day.count > 0) {
+      computedActiveDays += 1;
+      running += 1;
+      if (running > computedMaxStreak) computedMaxStreak = running;
+    } else {
+      running = 0;
+    }
+    return {
+      date: day.date,
+      count: day.count,
+      level: toLevel(day.count, scaleMax),
+    };
+  });
+
+  // Current streak: walk backward from today (allow today to be 0 if yesterday was active)
+  let currentStreak = 0;
+  let i = contributions.length - 1;
+  if (i >= 0 && contributions[i].count === 0) i -= 1;
+  while (i >= 0 && contributions[i].count > 0) {
+    currentStreak += 1;
+    i -= 1;
+  }
+
+  return {
+    contributions,
+    totalSubmissions,
+    currentStreak,
+    computedActiveDays,
+    computedMaxStreak,
+  };
+}
 
 function getFallbackData(username: string): LeetCodeDashboardData {
   return {
@@ -80,7 +189,10 @@ function getFallbackData(username: string): LeetCodeDashboardData {
     hardSolved: 0,
     hardTotal: 800,
     streak: 0,
+    currentStreak: 0,
     totalActiveDays: 0,
+    totalSubmissions: 0,
+    contributions: [],
     source: 'fallback',
     fetchedAt: new Date().toISOString(),
   };
@@ -136,6 +248,8 @@ async function fetchFromGraphQL(username: string): Promise<LeetCodeDashboardData
       ? Number(contest.topPercentage.toFixed(1))
       : null;
 
+  const calendar = parseSubmissionCalendar(matchedUser?.userCalendar?.submissionCalendar);
+
   return {
     username,
     profileUrl: `https://leetcode.com/u/${username}/`,
@@ -156,8 +270,11 @@ async function fetchFromGraphQL(username: string): Promise<LeetCodeDashboardData
     mediumTotal: getCount(allList, 'Medium') || 1800,
     hardSolved,
     hardTotal: getCount(allList, 'Hard') || 800,
-    streak: Number(matchedUser?.userCalendar?.streak ?? 0),
-    totalActiveDays: Number(matchedUser?.userCalendar?.totalActiveDays ?? 0),
+    streak: Number(matchedUser?.userCalendar?.streak ?? calendar.computedMaxStreak ?? 0),
+    currentStreak: calendar.currentStreak,
+    totalActiveDays: Number(matchedUser?.userCalendar?.totalActiveDays ?? calendar.computedActiveDays ?? 0),
+    totalSubmissions: calendar.totalSubmissions,
+    contributions: calendar.contributions,
     source: 'live',
     fetchedAt: new Date().toISOString(),
   };
@@ -170,12 +287,28 @@ export async function GET() {
     // 1. Optional custom REST endpoint override (e.g. alfa-leetcode-api)
     if (apiUrl) {
       const base = apiUrl.replace(/\/$/, '');
-      const res = await fetch(`${base}/${encodeURIComponent(username)}/solved`, {
-        next: { revalidate: STATS_CONFIG.revalidateSeconds },
-      });
-      if (res.ok) {
-        const solved = await res.json();
+      const [solvedRes, calendarRes] = await Promise.allSettled([
+        fetch(`${base}/${encodeURIComponent(username)}/solved`, {
+          next: { revalidate: STATS_CONFIG.revalidateSeconds },
+        }),
+        fetch(`${base}/${encodeURIComponent(username)}/calendar`, {
+          next: { revalidate: STATS_CONFIG.revalidateSeconds },
+        }),
+      ]);
+      if (solvedRes.status === 'fulfilled' && solvedRes.value.ok) {
+        const solved = await solvedRes.value.json();
         const fallback = getFallbackData(username);
+        let calData = {
+          contributions: [] as LeetCodeContributionDay[],
+          totalSubmissions: 0,
+          currentStreak: 0,
+          computedActiveDays: 0,
+          computedMaxStreak: 0,
+        };
+        if (calendarRes.status === 'fulfilled' && calendarRes.value.ok) {
+          const calJson = await calendarRes.value.json();
+          calData = parseSubmissionCalendar(calJson?.submissionCalendar);
+        }
         return NextResponse.json(
           {
             ...fallback,
@@ -183,6 +316,11 @@ export async function GET() {
             easySolved: Number(solved.easySolved ?? fallback.easySolved),
             mediumSolved: Number(solved.mediumSolved ?? fallback.mediumSolved),
             hardSolved: Number(solved.hardSolved ?? fallback.hardSolved),
+            streak: calData.computedMaxStreak,
+            currentStreak: calData.currentStreak,
+            totalActiveDays: calData.computedActiveDays,
+            totalSubmissions: calData.totalSubmissions,
+            contributions: calData.contributions,
             source: 'live',
             fetchedAt: new Date().toISOString(),
           } satisfies LeetCodeDashboardData,
