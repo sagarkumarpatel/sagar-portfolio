@@ -4,135 +4,153 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiGithub, FiExternalLink, FiCode } from 'react-icons/fi';
 import { projects } from '@/app/lib/data';
-import Button from '@/app/components/ui/Button';
 
 const categories = ['All', 'fullstack', 'ai'];
 
 export default function Projects() {
   const [filter, setFilter] = useState('All');
 
-  const filteredProjects = filter === 'All'
-    ? projects
-    : projects.filter(p => p.category === filter);
+  const filteredProjects =
+    filter === 'All' ? projects : projects.filter((p) => p.category === filter);
 
   return (
-    <section id="projects" className="py-20 px-4">
-      <div className="max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12"
-        >
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Featured Projects</h2>
-          <p className="text-dark-textMuted">Some of my best work</p>
-        </motion.div>
-
-        {/* Filter Buttons */}
-        <div className="flex flex-wrap gap-3 justify-center mb-12">
-          {categories.map(cat => (
-            <button
-              key={cat}
-              onClick={() => setFilter(cat)}
-              className={`px-6 py-2 rounded-full font-medium transition-all duration-300 ${filter === cat
-                  ? 'bg-dark-accent text-white shadow-lg shadow-dark-accent/25 scale-105'
-                  : 'bg-dark-card text-dark-textMuted hover:bg-dark-bg hover:text-dark-textMain hover:scale-105'
-                }`}
-            >
-              {cat.charAt(0).toUpperCase() + cat.slice(1)}
-            </button>
-          ))}
+    <section id="work" aria-labelledby="work-heading" className="mt-20 space-y-6 sm:mt-24">
+      <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+        <div className="space-y-2">
+          <h2 id="work-heading" className="font-display text-2xl text-[var(--ink)]">
+            Selected work
+          </h2>
+          <p className="max-w-[62ch] text-base text-[var(--ink-muted)]">
+            Full-stack platforms, real-time systems, and AI pipelines I&apos;ve built end to end.
+          </p>
         </div>
 
-        {/* Projects Grid */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={filter}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3 }}
-            className="grid grid-cols-1 lg:grid-cols-2 gap-8"
-          >
-            {filteredProjects.map((project, index) => (
-              <motion.div
-                key={project.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                whileHover={{ y: -8, scale: 1.01 }}
-                // Updated Card Styling: Added flex-col to push buttons to the bottom, nicer borders, and glow on hover
-                className="group flex flex-col bg-dark-card rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl hover:shadow-dark-accent/20 border border-dark-borderGlow hover:border-dark-accent/50 transition-all duration-300"
+        {/* Filter Chips */}
+        <div className="flex flex-wrap gap-2">
+          {categories.map((cat) => {
+            const isActive = filter === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setFilter(cat)}
+                className={`rounded-full border-[1.5px] border-[var(--line)] px-4 py-1.5 font-mono text-xs font-medium capitalize transition-all duration-150 ${
+                  isActive
+                    ? 'bg-[var(--accent)] text-[var(--on-accent)] shadow-[2px_2px_0_0_var(--line)]'
+                    : 'bg-[var(--tile)] text-[var(--ink-muted)] hover:text-[var(--ink)]'
+                }`}
               >
-                {/* Project Image */}
-                <div className="relative h-48 bg-dark-bg flex items-center justify-center overflow-hidden">
+                {cat}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Projects Bento Grid */}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={filter}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -12 }}
+          transition={{ duration: 0.25 }}
+          className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3 xl:gap-4"
+        >
+          {filteredProjects.map((project, index) => {
+            const isFeatured = index === 0 && filteredProjects.length >= 3;
+            return (
+              <article
+                key={project.id}
+                className={`group tile tile-interactive flex flex-col gap-5 ${
+                  isFeatured ? 'md:col-span-2 lg:col-span-2' : ''
+                }`}
+              >
+                {/* Project Image Frame */}
+                <div
+                  className={`relative w-full overflow-hidden rounded-[var(--radius-media)] border-[1.5px] border-[var(--line)] bg-[var(--tile-sunk)] flex items-center justify-center ${
+                    isFeatured ? 'h-56 sm:h-64' : 'h-48'
+                  }`}
+                >
                   {project.images && project.images.length > 0 ? (
-                    <img 
-                      src={project.images[0]} 
-                      alt={project.title} 
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+                    <img
+                      src={project.images[0]}
+                      alt={project.title}
+                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                     />
                   ) : (
-                    <>
-                      <div className="absolute inset-0 bg-gradient-to-r from-dark-accent/10 to-orange-500/10 group-hover:scale-110 transition-transform duration-700 ease-out" />
-                      <FiCode className="text-dark-textMuted text-7xl group-hover:text-dark-accent/50 transition-colors duration-300 z-10" />
-                    </>
+                    <div className="flex flex-col items-center gap-2 text-[var(--ink-muted)]">
+                      <FiCode size={40} className="text-[var(--accent)]" />
+                      <span className="font-mono text-xs">{project.category.toUpperCase()}</span>
+                    </div>
                   )}
+                  <span className="absolute top-3 right-3 rounded-full border-[1.5px] border-[var(--line)] bg-[var(--tile)] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[var(--ink)] tabular-nums">
+                    {project.year}
+                  </span>
                 </div>
 
-                {/* Content Section */}
-                <div className="p-6 flex flex-col flex-grow">
-                  <h3 className="text-xl font-bold mb-2 text-dark-textMain group-hover:text-dark-accent transition-colors duration-300">
-                    {project.title}
-                  </h3>
-                  <p className="text-dark-textMuted mb-5 leading-relaxed">
-                    {project.description}
-                  </p>
+                {/* Details */}
+                <div className="flex flex-1 flex-col gap-4">
+                  <div className="space-y-2">
+                    <div className="flex items-start justify-between gap-2">
+                      <h3 className="font-display text-xl text-[var(--ink)] leading-tight group-hover:text-[var(--accent)] transition-colors">
+                        {project.title}
+                      </h3>
+                      <span className="chip uppercase shrink-0">{project.category}</span>
+                    </div>
+                    <p className="text-sm leading-relaxed text-[var(--ink-muted)]">
+                      {project.description}
+                    </p>
+                  </div>
 
-                  {/* Tech Stack */}
-                  <div className="flex flex-wrap gap-2 mb-5">
-                    {project.techStack.slice(0, 4).map(tech => (
-                      <span
-                        key={tech}
-                        className="px-2.5 py-1 text-xs font-medium rounded-full bg-dark-accent/10 text-dark-accent border border-dark-accent/20"
-                      >
+                  {/* Tech Stack Chips */}
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.techStack.map((tech) => (
+                      <span key={tech} className="chip">
                         {tech}
                       </span>
                     ))}
-                    {project.techStack.length > 4 && (
-                      <span className="px-2.5 py-1 text-xs font-medium rounded-full bg-dark-card border border-dark-borderGlow text-dark-textMuted">
-                        +{project.techStack.length - 4}
-                      </span>
-                    )}
                   </div>
 
                   {/* Key Features */}
-                  <ul className="space-y-2 text-sm text-dark-textMuted mb-6">
-                    {project.features.slice(0, 4).map(feature => (
+                  <ul className="space-y-1.5 text-sm text-[var(--ink-muted)]">
+                    {project.features.slice(0, isFeatured ? 4 : 3).map((feature) => (
                       <li key={feature} className="flex items-start gap-2">
-                        <span className="text-dark-accent mt-0.5">▹</span>
-                        {feature}
+                        <span className="mt-1 font-mono text-xs text-[var(--accent)]">▸</span>
+                        <span>{feature}</span>
                       </li>
                     ))}
                   </ul>
 
-                  {/* Links Section - Now always visible at the bottom of the card */}
-                  <div className="mt-auto pt-4 border-t border-dark-borderGlow flex flex-wrap gap-4">
-                    <Button href={project.githubUrl} variant="outline" small icon={<FiGithub />}>
-                      Code
-                    </Button>
-                    {project.liveUrl && (
-                      <Button href={project.liveUrl} variant="primary" small icon={<FiExternalLink />}>
-                        Live
-                      </Button>
+                  {/* Action Links */}
+                  <div className="mt-auto flex flex-wrap gap-2.5 border-t border-[var(--line-soft)] pt-4">
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-brutal btn-brutal-outline py-1.5 px-3.5 text-xs font-mono"
+                    >
+                      <FiGithub size={14} />
+                      <span>Code</span>
+                    </a>
+                    {project.liveUrl && project.liveUrl !== '#' && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-brutal btn-brutal-accent py-1.5 px-3.5 text-xs font-mono"
+                      >
+                        <FiExternalLink size={14} />
+                        <span>Live Demo</span>
+                      </a>
                     )}
                   </div>
                 </div>
-              </motion.div>
-            ))}
-          </motion.div>
-        </AnimatePresence>
-      </div>
+              </article>
+            );
+          })}
+        </motion.div>
+      </AnimatePresence>
     </section>
   );
 }

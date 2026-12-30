@@ -2,16 +2,22 @@
 
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useInView } from 'react-intersection-observer';
-import { FiBriefcase, FiMapPin, FiCalendar, FiCheckCircle, FiGithub, FiExternalLink, FiCode, FiAward, FiZoomIn, FiX } from 'react-icons/fi';
+import {
+  FiBriefcase,
+  FiMapPin,
+  FiCalendar,
+  FiCheckCircle,
+  FiGithub,
+  FiExternalLink,
+  FiCode,
+  FiAward,
+  FiZoomIn,
+  FiX,
+} from 'react-icons/fi';
 import { experiences } from '@/app/lib/data';
 import { Experience as ExperienceType } from '@/app/lib/types';
 
 export default function Experience() {
-  const [ref, inView] = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  });
   const [selectedCertificate, setSelectedCertificate] = useState<ExperienceType | null>(null);
 
   useEffect(() => {
@@ -24,205 +30,175 @@ export default function Experience() {
   }, [selectedCertificate]);
 
   return (
-    <section id="experience" ref={ref} className="py-20 px-4">
-      <div className="max-w-5xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12"
-        >
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Experience</h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-dark-accent to-orange-500 mx-auto rounded-full" />
-          <p className="text-dark-textMuted mt-4">
-            Internships and professional experience
-          </p>
-        </motion.div>
+    <section
+      id="experience"
+      aria-labelledby="experience-heading"
+      className="mt-20 space-y-6 sm:mt-24"
+    >
+      <div className="space-y-2">
+        <h2 id="experience-heading" className="font-display text-2xl text-[var(--ink)]">
+          Experience and leadership
+        </h2>
+        <p className="max-w-[62ch] text-base text-[var(--ink-muted)]">
+          Internships, shipped production work, and verified credentials.
+        </p>
+      </div>
 
-        <div className="relative">
-          {/* Timeline Line */}
-          <div className="absolute left-0 md:left-1/2 transform md:-translate-x-px h-full w-px bg-gradient-to-b from-dark-accent via-orange-500 to-yellow-500" />
-
-          {experiences.map((exp, index) => (
-            <motion.div
-              key={exp.id}
-              initial={{ opacity: 0, y: 30 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className={`relative flex flex-col md:flex-row gap-8 mb-12 ${
-                index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'
+      <div className="space-y-4">
+        {experiences.map((exp) => (
+          <div key={exp.id} className="grid grid-cols-1 gap-3 lg:grid-cols-12 xl:gap-4">
+            {/* Experience Card */}
+            <article
+              className={`tile tile-interactive flex flex-col gap-5 ${
+                exp.certificateImage ? 'lg:col-span-7' : 'lg:col-span-12'
               }`}
             >
-              {/* Timeline Node */}
-              <div className="absolute left-0 md:left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-gradient-to-r from-dark-accent to-orange-500 z-10">
-                <div className="absolute inset-0 rounded-full bg-dark-accent animate-ping opacity-75" />
-              </div>
-
-              {/* Content */}
-              <div className={`flex-1 ml-8 md:ml-0 ${
-                index % 2 === 0 ? 'md:pr-12' : 'md:pl-12'
-              }`}>
-                <div className="group bg-dark-card border border-dark-borderGlow rounded-xl overflow-hidden shadow-lg hover:shadow-xl hover:shadow-dark-accent/10 transition-shadow">
-                  {/* Project Image */}
-                  <div className="relative h-48 bg-dark-bg flex items-center justify-center overflow-hidden">
-                    {exp.images && exp.images.length > 0 ? (
-                      <img
-                        src={exp.images[0]}
-                        alt={exp.project || exp.company}
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
-                      />
-                    ) : (
-                      <>
-                        <div className="absolute inset-0 bg-gradient-to-r from-dark-accent/10 to-orange-500/10 group-hover:scale-110 transition-transform duration-700 ease-out" />
-                        <FiCode className="text-dark-textMuted text-7xl group-hover:text-dark-accent/50 transition-colors duration-300 z-10" />
-                      </>
-                    )}
-                  </div>
-
-                  <div className="p-6">
-                    <div className="flex flex-wrap justify-between items-start mb-4">
-                      <div>
-                        <h3 className="text-xl font-bold text-dark-textMain">{exp.title}</h3>
-                        <p className="text-dark-accent font-medium">
-                          {exp.company}
-                          {exp.project && (
-                            <span className="text-dark-textMuted font-normal"> · {exp.project}</span>
-                          )}
-                        </p>
-                      </div>
-                      <div className="text-sm text-dark-textMuted">
-                        {exp.current ? 'Present' : exp.endDate}
-                      </div>
-                    </div>
-
-                    <div className="flex flex-wrap gap-4 mb-4 text-sm text-dark-textMuted">
-                      <div className="flex items-center gap-1">
-                        <FiMapPin className="text-dark-accent" />
-                        <span>{exp.location}</span>
-                      </div>
-                      <div className="flex items-center gap-1">
-                        <FiCalendar className="text-dark-accent" />
-                        <span>{exp.startDate} - {exp.current ? 'Present' : exp.endDate}</span>
-                      </div>
-                    </div>
-
-                    <ul className="space-y-2 mb-4">
-                      {exp.description.map((item, i) => (
-                        <li key={i} className="flex items-start gap-2 text-dark-textMuted">
-                          <FiCheckCircle className="text-orange-500 mt-1 flex-shrink-0" />
-                          <span className="text-sm">{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className="flex flex-wrap gap-2">
-                      {exp.techStack.map(tech => (
-                        <span
-                          key={tech}
-                          className="px-2 py-1 text-xs rounded-full bg-dark-bg border border-dark-borderGlow text-dark-textMuted"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-
-                    {(exp.githubUrl || exp.liveUrl) && (
-                      <div className="mt-4 pt-3 border-t border-dark-borderGlow flex flex-wrap gap-4">
-                        {exp.githubUrl && (
-                          <a
-                            href={exp.githubUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 text-sm font-medium text-dark-accent hover:underline"
-                          >
-                            <FiGithub />
-                            <span>Code: GitHub</span>
-                          </a>
-                        )}
-                        {exp.liveUrl && (
-                          <a
-                            href={exp.liveUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 text-sm font-medium text-dark-accent hover:underline"
-                          >
-                            <FiExternalLink />
-                            <span>Live Link</span>
-                          </a>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </div>
-
-              {/* Right side: Internship Certificate or spacer */}
-              {exp.certificateImage ? (
-                <div className={`flex-1 ml-8 md:ml-0 flex items-start ${
-                  index % 2 === 0 ? 'md:pl-12' : 'md:pr-12'
-                }`}>
-                  <div
-                    onClick={() => setSelectedCertificate(exp)}
-                    className="group w-full cursor-pointer bg-dark-card border border-dark-borderGlow rounded-xl overflow-hidden shadow-lg hover:shadow-xl hover:shadow-dark-accent/10 hover:border-dark-accent/50 transition-all"
-                  >
-                    <div className="px-5 py-3.5 border-b border-dark-borderGlow flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <span className="p-1.5 rounded-lg bg-gradient-to-r from-dark-accent to-orange-500 text-white">
-                          <FiAward className="text-sm" />
-                        </span>
-                        <span className="text-sm font-semibold text-dark-textMain">
-                          Internship Certificate
-                        </span>
-                      </div>
-                      <span className="text-xs text-dark-accent font-medium">
-                        Click to preview
-                      </span>
-                    </div>
-
-                    <div className="relative bg-dark-bg overflow-hidden">
-                      <img
-                        src={exp.certificateImage}
-                        alt={exp.certificateTitle || `${exp.company} Internship Certificate`}
-                        className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-                      />
-                      <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                        <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/60 backdrop-blur-sm text-white text-sm font-medium">
-                          <FiZoomIn />
-                          Preview Certificate
-                        </span>
-                      </div>
-                    </div>
-
-                    {(exp.certificateTitle || exp.certificateIssuer) && (
-                      <div className="p-4">
-                        {exp.certificateTitle && (
-                          <h4 className="font-semibold text-sm text-dark-textMain mb-1">
-                            {exp.certificateTitle}
-                          </h4>
-                        )}
-                        {exp.certificateIssuer && (
-                          <p className="text-xs text-dark-textMuted">
-                            Issued by {exp.certificateIssuer}
-                          </p>
-                        )}
-                      </div>
-                    )}
-                  </div>
+              {exp.images && exp.images.length > 0 ? (
+                <div className="relative h-52 w-full overflow-hidden rounded-[var(--radius-media)] border-[1.5px] border-[var(--line)] bg-[var(--tile-sunk)]">
+                  <img
+                    src={exp.images[0]}
+                    alt={exp.project || exp.company}
+                    className="h-full w-full object-cover transition-transform duration-500 ease-out hover:scale-105"
+                  />
                 </div>
               ) : (
-                <div className="flex-1 hidden md:block" />
+                <div className="relative flex h-40 w-full items-center justify-center rounded-[var(--radius-media)] border-[1.5px] border-[var(--line)] bg-[var(--tile-sunk)]">
+                  <FiCode className="text-[var(--accent)]" size={44} />
+                </div>
               )}
-            </motion.div>
-          ))}
 
-          {/* If no experience, show placeholder */}
-          {experiences.length === 0 && (
-            <div className="text-center py-12 text-dark-textMuted">
-              <FiBriefcase className="text-4xl mx-auto mb-4 opacity-50" />
-              <p>No experience entries yet. Check back soon!</p>
-            </div>
-          )}
-        </div>
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div>
+                    <h3 className="font-display text-xl text-[var(--ink)] leading-tight">
+                      {exp.title}
+                    </h3>
+                    <p className="mt-1 font-mono text-sm font-medium text-[var(--accent)]">
+                      {exp.company}
+                      {exp.project && (
+                        <span className="font-normal text-[var(--ink-muted)]">
+                          {' '}· {exp.project}
+                        </span>
+                      )}
+                    </p>
+                  </div>
+                  <span className="chip tabular-nums">
+                    {exp.startDate} – {exp.current ? 'Present' : exp.endDate}
+                  </span>
+                </div>
+
+                <div className="flex flex-wrap gap-4 font-mono text-xs text-[var(--ink-muted)]">
+                  <span className="inline-flex items-center gap-1.5">
+                    <FiMapPin className="text-[var(--accent)]" size={13} />
+                    {exp.location}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <FiCalendar className="text-[var(--accent)]" size={13} />
+                    {exp.current ? 'Current role' : 'Completed'}
+                  </span>
+                </div>
+
+                <ul className="space-y-2 text-sm text-[var(--ink-muted)]">
+                  {exp.description.map((item, i) => (
+                    <li key={i} className="flex items-start gap-2">
+                      <FiCheckCircle className="mt-0.5 shrink-0 text-[var(--accent)]" size={15} />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="flex flex-wrap gap-1.5">
+                  {exp.techStack.map((tech) => (
+                    <span key={tech} className="chip">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                {(exp.githubUrl || exp.liveUrl) && (
+                  <div className="flex flex-wrap gap-2.5 border-t border-[var(--line-soft)] pt-4">
+                    {exp.githubUrl && (
+                      <a
+                        href={exp.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-brutal btn-brutal-outline py-1.5 px-3.5 text-xs font-mono"
+                      >
+                        <FiGithub size={14} />
+                        <span>Code</span>
+                      </a>
+                    )}
+                    {exp.liveUrl && (
+                      <a
+                        href={exp.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-brutal btn-brutal-accent py-1.5 px-3.5 text-xs font-mono"
+                      >
+                        <FiExternalLink size={14} />
+                        <span>Live Link</span>
+                      </a>
+                    )}
+                  </div>
+                )}
+              </div>
+            </article>
+
+            {/* Internship Certificate Preview Card */}
+            {exp.certificateImage && (
+              <div
+                onClick={() => setSelectedCertificate(exp)}
+                className="group tile tile-interactive flex cursor-pointer flex-col justify-between gap-4 lg:col-span-5"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 font-mono text-xs font-medium text-[var(--ink)]">
+                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border-[1.5px] border-[var(--line)] bg-[var(--accent)] text-[var(--on-accent)]">
+                      <FiAward size={14} />
+                    </span>
+                    <span>Internship Certificate</span>
+                  </div>
+                  <span className="font-mono text-xs text-[var(--accent)]">Preview →</span>
+                </div>
+
+                <div className="relative flex-1 min-h-[220px] overflow-hidden rounded-[var(--radius-media)] border-[1.5px] border-[var(--line)] bg-[var(--tile-sunk)]">
+                  <img
+                    src={exp.certificateImage}
+                    alt={exp.certificateTitle || `${exp.company} Internship Certificate`}
+                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 flex items-center justify-center bg-black/45 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-black/70 px-4 py-2 font-mono text-xs font-medium text-white backdrop-blur-sm">
+                      <FiZoomIn size={14} />
+                      Click to enlarge
+                    </span>
+                  </div>
+                </div>
+
+                {(exp.certificateTitle || exp.certificateIssuer) && (
+                  <div className="border-t border-[var(--line-soft)] pt-3">
+                    {exp.certificateTitle && (
+                      <h4 className="text-sm font-medium text-[var(--ink)]">
+                        {exp.certificateTitle}
+                      </h4>
+                    )}
+                    {exp.certificateIssuer && (
+                      <p className="mt-0.5 font-mono text-xs text-[var(--ink-muted)]">
+                        Issued by {exp.certificateIssuer}
+                      </p>
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        ))}
+
+        {experiences.length === 0 && (
+          <div className="tile py-12 text-center text-[var(--ink-muted)]">
+            <FiBriefcase className="mx-auto mb-3 opacity-50" size={32} />
+            <p className="font-mono text-sm">No experience entries yet. Check back soon!</p>
+          </div>
+        )}
       </div>
 
       {/* Certificate Preview Modal */}
@@ -233,37 +209,40 @@ export default function Experience() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedCertificate(null)}
-            className="fixed inset-0 z-[100] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
+            className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
           >
             <motion.div
-              initial={{ scale: 0.92, opacity: 0 }}
+              initial={{ scale: 0.94, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.92, opacity: 0 }}
+              exit={{ scale: 0.94, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-4xl w-full bg-dark-card border border-dark-borderGlow rounded-2xl overflow-hidden shadow-2xl"
+              className="relative w-full max-w-4xl overflow-hidden rounded-[var(--radius-standard)] border-[1.5px] border-[var(--line)] bg-[var(--tile)] shadow-[6px_6px_0_0_var(--line)]"
             >
               <button
                 type="button"
                 aria-label="Close certificate preview"
                 onClick={() => setSelectedCertificate(null)}
-                className="absolute top-4 right-4 z-10 p-2 bg-black/60 rounded-full hover:bg-black/80 transition text-white"
+                className="absolute top-4 right-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border-[1.5px] border-[var(--line)] bg-[var(--tile)] text-[var(--ink)] hover:bg-[var(--accent)] hover:text-[var(--on-accent)] transition-colors"
               >
-                <FiX size={22} />
+                <FiX size={20} />
               </button>
 
-              <div className="bg-black/40 flex items-center justify-center">
+              <div className="flex items-center justify-center bg-black/30">
                 <img
                   src={selectedCertificate.certificateImage}
-                  alt={selectedCertificate.certificateTitle || `${selectedCertificate.company} Internship Certificate`}
-                  className="w-full h-auto max-h-[75vh] object-contain"
+                  alt={
+                    selectedCertificate.certificateTitle ||
+                    `${selectedCertificate.company} Internship Certificate`
+                  }
+                  className="h-auto max-h-[75vh] w-full object-contain"
                 />
               </div>
 
-              <div className="p-6">
-                <h3 className="text-xl font-bold text-dark-textMain mb-1">
+              <div className="border-t-[1.5px] border-[var(--line)] p-5">
+                <h3 className="font-display text-lg text-[var(--ink)]">
                   {selectedCertificate.certificateTitle || 'Internship Certificate'}
                 </h3>
-                <p className="text-sm text-dark-textMuted">
+                <p className="mt-0.5 font-mono text-xs text-[var(--ink-muted)]">
                   {selectedCertificate.certificateIssuer
                     ? `${selectedCertificate.certificateIssuer} · `
                     : ''}

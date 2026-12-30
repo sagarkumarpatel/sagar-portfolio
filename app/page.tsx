@@ -1,34 +1,31 @@
 'use client';
 
 import Hero from '@/app/sections/Hero';
-import About from '@/app/sections/About';
-// import Skills from '@/app/sections/Skills';
 import Projects from '@/app/sections/Projects';
+import GitHubActivity from '@/app/sections/GitHubActivity';
+import ProblemSolving from '@/app/sections/ProblemSolving';
 import Experience from '@/app/sections/Experience';
+import Skills from '@/app/sections/Skills';
+import About from '@/app/sections/About';
 import Education from '@/app/sections/Education';
 import Achievements from '@/app/sections/Achievements';
+import AchievementGallery from '@/app/sections/AchievementGallery';
 import Contact from '@/app/sections/Contact';
-import { motion } from 'framer-motion';
-import AchievementGallery from './sections/AchievementGallery';
-import Skills3D from '@/app/sections/Skills3D';
 
 export default function Home() {
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.5 }}
-    >
+    <>
       <Hero />
-      <About />
-      <Skills3D />
-      {/* <Skills /> */}
       <Projects />
+      <GitHubActivity />
+      <ProblemSolving />
       <Experience />
+      <Skills />
+      <About />
       <Education />
       <Achievements />
       <AchievementGallery />
       <Contact />
-    </motion.div>
+    </>
   );
 }

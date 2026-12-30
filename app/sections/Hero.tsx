@@ -1,239 +1,204 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { motion, Variants } from 'framer-motion';
-import { FiMail, FiGithub, FiLinkedin, FiDownload, FiCode, FiDatabase } from 'react-icons/fi';
-import Button from '@/app/components/ui/Button';
-import { personalInfo } from '@/app/lib/data';
-import ParticleBackground from '@/app/components/ui/ParticleBackground';
 import Image from 'next/image';
+import { motion } from 'framer-motion';
+import {
+  FiArrowUpRight,
+  FiDownload,
+  FiGithub,
+  FiLinkedin,
+  FiMail,
+  FiMapPin,
+} from 'react-icons/fi';
+import { codingStats, personalInfo, education } from '@/app/lib/data';
 
 export default function Hero() {
-  // Typewriter Effect State
-  const [displayText, setDisplayText] = useState('');
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  // Typewriter Logic
-  useEffect(() => {
-    const name = personalInfo.name;
-    let typingSpeed = isDeleting ? 100 : 100; // Deleting is faster than typing
-
-    if (!isDeleting && displayText === name) {
-      typingSpeed = 2000; // Pause at the end of typing
-      setIsDeleting(true);
-    } else if (isDeleting && displayText === '') {
-      typingSpeed = 800; // Pause before typing starts again
-      setIsDeleting(false);
-    }
-
-    const timeout = setTimeout(() => {
-      setDisplayText(
-        name.substring(0, displayText.length + (isDeleting ? -1 : 1))
-      );
-    }, typingSpeed);
-
-    return () => clearTimeout(timeout);
-  }, [displayText, isDeleting]);
-
-  // Framer Motion Variants
-  const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { 
-        staggerChildren: 0.15,
-        delayChildren: 0.1
-      }
-    }
-  };
-
-  const itemVariants: Variants = {
-    hidden: { opacity: 0, y: 30, filter: 'blur(8px)' },
-    visible: { 
-      opacity: 1, 
-      y: 0, 
-      filter: 'blur(0px)',
-      transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } 
-    }
-  };
-
-  const imageVariants: Variants = {
-    hidden: { opacity: 0, scale: 0.8, rotate: -5, filter: 'blur(20px)' },
-    visible: { 
-      opacity: 1, 
-      scale: 1, 
-      rotate: 0,
-      filter: 'blur(0px)',
-      transition: { 
-        duration: 1.2, 
-        ease: [0.16, 1, 0.3, 1],
-        delay: 0.4
-      }
-    }
-  };
-
   return (
-    <section className="min-h-screen flex items-center justify-center pt-20 px-4 relative overflow-hidden font-sans">
-      {/* Background: Ambient Radial Glow */}
-      <div className="absolute inset-0 -z-10 pointer-events-none">
-        <div className="absolute inset-0 bg-dark-bg" />
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-dark-accent/10 rounded-full blur-[120px] opacity-50" />
-      </div>
-
-      <div className="max-w-6xl mx-auto w-full z-10">
+    <section aria-label="Introduction" className="pt-6 sm:pt-8">
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-12 xl:gap-4">
+        {/* Main Feature Tile */}
         <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="flex flex-col-reverse lg:flex-row items-center gap-12 lg:gap-24"
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="tile-feature flex flex-col justify-between gap-6 lg:col-span-8"
         >
-          {/* Left Column - Text Content */}
-          <div className="flex-1 text-center lg:text-left z-10">
-            
-            {/* Premium Badge */}
-            <motion.div variants={itemVariants} className="mb-8 flex justify-center lg:justify-start">
-              <span className="relative inline-flex overflow-hidden rounded-full p-[1px]">
-                <span className="absolute inset-0 bg-gradient-to-r from-dark-accent via-orange-500 to-yellow-500 animate-[spin_3s_linear_infinite]" />
-                <span className="inline-flex items-center justify-center w-full h-full px-5 py-2 text-sm font-medium text-dark-textMain bg-dark-card/90 backdrop-blur-3xl rounded-full">
-                  <span className="mr-2 animate-pulse">✨</span> Available for opportunities
-                </span>
-              </span>
-            </motion.div>
-
-            {/* Name: Typewriter Animation */}
-            <motion.h1 
-              variants={itemVariants}
-              className="text-5xl md:text-7xl lg:text-6xl font-extrabold tracking-tight mb-4 flex flex-wrap justify-center lg:justify-start items-center min-h-[1.2em]"
-            >
-              {/* Screen reader only text for accessibility and SEO */}
-              <span className="sr-only">{personalInfo.name}</span>
-              
-              {/* Visible animated text */}
-              <span aria-hidden="true" className="text-transparent bg-clip-text bg-gradient-to-r from-dark-textMain via-dark-accent to-dark-textMain bg-[length:200%_auto] animate-gradient">
-                {displayText}
-              </span>
-              
-              {/* Glowing blinking cursor */}
-              <span 
-                aria-hidden="true" 
-                className="text-dark-accent font-light ml-1 animate-[pulse_1s_ease-in-out_infinite] drop-shadow-[0_0_8px_rgba(255,87,51,0.8)] -mt-2"
-              >
-                |
-              </span>
-            </motion.h1>
-
-            {/* Title */}
-            <motion.h2 
-              variants={itemVariants}
-              className="text-2xl md:text-3xl font-medium tracking-tight text-dark-textMain mb-6"
-            >
-              {personalInfo.title}
-            </motion.h2>
-
-            {/* Description */}
-            <motion.p 
-              variants={itemVariants}
-              className="text-lg md:text-xl text-dark-textMuted max-w-2xl mx-auto lg:mx-0 mb-10 leading-relaxed font-light"
-            >
-              {personalInfo.shortIntro}
-            </motion.p>
-
-            {/* CTA Buttons */}
-            <motion.div 
-              variants={itemVariants}
-              className="flex flex-wrap gap-4 justify-center lg:justify-start"
-            >
-              <div className="group relative">
-                <div className="absolute -inset-0.5 bg-gradient-to-r from-dark-accent to-orange-500 rounded-lg blur opacity-30 group-hover:opacity-70 transition duration-500" />
-                <div className="relative">
-                  <Button 
-                    href={personalInfo.resumeUrl}
-                    variant="primary"
-                    icon={<FiDownload />}
-                    download
-                  >
-                    Download Resume
-                  </Button>
-                </div>
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_220px] lg:items-start lg:gap-x-6 xl:grid-cols-[minmax(0,1fr)_260px] xl:gap-x-8">
+            <div className="space-y-5">
+              {/* Availability Pill */}
+              <div className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-[var(--line)] bg-[var(--tile-sunk)] px-3.5 py-1.5 font-mono text-xs text-[var(--ink)]">
+                <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span>Available for opportunities</span>
               </div>
 
-              <div className="relative hover:-translate-y-1 transition-transform duration-300">
-                <Button 
-                  href={`mailto:${personalInfo.email}`}
-                  variant="outline"
-                  icon={<FiMail />}
-                >
-                  Email Me
-                </Button>
-              </div>
+              {/* Display Serif Name */}
+              <h1 className="font-display text-[clamp(3rem,6.5vw,5.25rem)] leading-[0.95] tracking-tight text-[var(--ink)]">
+                {personalInfo.name}
+              </h1>
 
-              <div className="relative hover:-translate-y-1 transition-transform duration-300">
-                <Button 
-                  href={personalInfo.linkedin}
-                  variant="outline"
-                  icon={<FiLinkedin />}
-                  external
-                >
-                  LinkedIn
-                </Button>
+              {/* Role & Intro */}
+              <div className="space-y-2.5">
+                <p className="font-mono text-sm font-medium text-[var(--accent)]">
+                  {personalInfo.title}
+                </p>
+                <p className="max-w-[54ch] text-base leading-relaxed text-[var(--ink-muted)]">
+                  {personalInfo.shortIntro}
+                </p>
               </div>
+            </div>
 
-              <div className="relative hover:-translate-y-1 transition-transform duration-300">
-                <Button 
-                  href={personalInfo.github}
-                  variant="outline"
-                  icon={<FiGithub />}
-                  external
-                >
-                  GitHub
-                </Button>
-              </div>
-            </motion.div>
-          </div>
-
-          {/* Right Column - Profile Image */}
-          <motion.div
-            variants={imageVariants}
-            className="flex-1 flex justify-center relative w-full max-w-md"
-          >
-            <motion.div
-              animate={{ y: [-15, 15, -15] }}
-              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-              className="relative w-72 h-72 md:w-96 md:h-96 cursor-pointer group"
-            >
-              {/* Complex Orbiting Glowing Rings */}
-              <div className="absolute inset-0 rounded-full border border-dark-accent/20 animate-[spin_10s_linear_infinite] scale-110" />
-              <div className="absolute inset-0 rounded-full border border-orange-500/20 animate-[spin_15s_linear_infinite_reverse] scale-125" />
-              
-              {/* Glassmorphism Background Glow */}
-              <div className="absolute inset-4 rounded-full bg-gradient-to-tr from-dark-accent via-orange-500 to-yellow-500 opacity-40 blur-2xl group-hover:opacity-60 transition-opacity duration-500" />
-              
-              {/* Image Container */}
-              <div className="relative w-full h-full rounded-full overflow-hidden border border-dark-borderGlow shadow-[0_0_40px_-10px_rgba(255,87,51,0.5)] bg-dark-card group-hover:scale-105 transition-transform duration-500 ease-out">
+            {/* Profile Photo Frame */}
+            <div className="mx-auto w-48 sm:w-56 lg:mx-0 lg:w-full">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[var(--radius-standard)] border-[1.5px] border-[var(--line)] bg-[var(--tile-sunk)] shadow-[4px_4px_0_0_var(--line)]">
                 <Image
                   src="/sagarkumar.png"
                   alt={personalInfo.name}
                   fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-110"
                   priority
-                  sizes="(max-width: 768px) 288px, 384px"
+                  sizes="(max-width: 1024px) 224px, 260px"
+                  className="object-cover"
                 />
-                <div className="absolute inset-0 rounded-full shadow-[inset_0_0_20px_rgba(0,0,0,0.2)] pointer-events-none" />
               </div>
+            </div>
+          </div>
 
-              {/* Interactive Tech Orbs */}
-              <div className="absolute top-10 -right-4 w-12 h-12 bg-dark-card/50 backdrop-blur-md rounded-full border border-dark-borderGlow flex items-center justify-center animate-[bounce_3s_ease-in-out_infinite] shadow-xl">
-                <FiCode className="text-xl text-dark-accent" />
-              </div>
-              <div className="absolute bottom-10 -left-4 w-10 h-10 bg-dark-card/50 backdrop-blur-md rounded-full border border-dark-borderGlow flex items-center justify-center animate-[bounce_4s_ease-in-out_infinite_reverse] shadow-xl">
-                <FiDatabase className="text-lg text-orange-500" />
-              </div>
-            </motion.div>
-          </motion.div>
+          {/* CTA Buttons Row */}
+          <div className="flex flex-wrap items-center gap-3 border-t border-[var(--line-soft)] pt-5">
+            <a
+              href={personalInfo.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-brutal btn-brutal-accent"
+            >
+              <FiDownload size={15} />
+              <span>Download Resume</span>
+            </a>
+            <a
+              href={`mailto:${personalInfo.email}`}
+              className="btn-brutal btn-brutal-outline"
+            >
+              <FiMail size={15} />
+              <span>Email Me</span>
+            </a>
+            <a
+              href={personalInfo.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-brutal btn-brutal-outline"
+            >
+              <FiGithub size={15} />
+              <span>GitHub</span>
+            </a>
+            <a
+              href={personalInfo.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-brutal btn-brutal-outline"
+            >
+              <FiLinkedin size={15} />
+              <span>LinkedIn</span>
+            </a>
+          </div>
         </motion.div>
-      </div>
 
-      <ParticleBackground />
+        {/* Right Side Stacked Bento Tiles */}
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-4 lg:grid-cols-1 xl:gap-4">
+          {/* Inverse Quick Stats Tile */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="tile-inverse flex flex-col justify-between gap-5"
+          >
+            <div className="flex items-center justify-between font-mono text-xs text-[var(--inverse-muted)]">
+              <span>SNAPSHOT</span>
+              <span>2026</span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4 font-mono">
+              <div>
+                <div className="text-3xl font-semibold text-[var(--accent)] tabular-nums">
+                  {codingStats.leetcodeRating}
+                </div>
+                <div className="mt-0.5 text-xs text-[var(--inverse-muted)]">
+                  LeetCode ({codingStats.leetcodeRank})
+                </div>
+              </div>
+              <div>
+                <div className="text-3xl font-semibold text-[var(--inverse-ink)] tabular-nums">
+                  {codingStats.leetcodeProblems}+
+                </div>
+                <div className="mt-0.5 text-xs text-[var(--inverse-muted)]">
+                  LC Solved
+                </div>
+              </div>
+              <div>
+                <div className="text-2xl font-semibold text-[var(--inverse-ink)] tabular-nums">
+                  {codingStats.skillrackProblems}+
+                </div>
+                <div className="mt-0.5 text-xs text-[var(--inverse-muted)]">
+                  SkillRack Solved
+                </div>
+              </div>
+              <div>
+                <div className="text-2xl font-semibold text-[var(--inverse-ink)] tabular-nums">
+                  {codingStats.hackathonWins}
+                </div>
+                <div className="mt-0.5 text-xs text-[var(--inverse-muted)]">
+                  Hackathon Wins
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Meta & Quick Links Tile */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+            className="tile flex flex-col justify-between gap-4"
+          >
+            <div className="space-y-3">
+              <div className="flex items-center gap-2 font-mono text-xs text-[var(--ink-muted)]">
+                <FiMapPin className="text-[var(--accent)]" size={14} />
+                <span>{personalInfo.location}</span>
+              </div>
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
+                  Education
+                </p>
+                <p className="mt-1 text-sm font-medium text-[var(--ink)]">
+                  {education[0]?.institution}
+                </p>
+                <p className="font-mono text-xs text-[var(--ink-muted)]">
+                  {education[0]?.degree} · {education[0]?.startDate}–{education[0]?.endDate}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-2 border-t border-[var(--line-soft)] pt-4">
+              <a
+                href="#work"
+                className="chip hover:border-[var(--line)] hover:bg-[var(--accent)] hover:text-[var(--on-accent)] transition-colors"
+              >
+                Selected work <FiArrowUpRight size={11} />
+              </a>
+              <a
+                href="#problem-solving"
+                className="chip hover:border-[var(--line)] hover:bg-[var(--accent)] hover:text-[var(--on-accent)] transition-colors"
+              >
+                LeetCode <FiArrowUpRight size={11} />
+              </a>
+              <a
+                href="#contact"
+                className="chip hover:border-[var(--line)] hover:bg-[var(--accent)] hover:text-[var(--on-accent)] transition-colors"
+              >
+                Contact <FiArrowUpRight size={11} />
+              </a>
+            </div>
+          </motion.div>
+        </div>
+      </div>
     </section>
   );
 }

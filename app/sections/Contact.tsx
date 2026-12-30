@@ -1,31 +1,24 @@
 'use client';
 
 import { useState, useRef } from 'react';
-import { motion } from 'framer-motion';
-import { useInView } from 'react-intersection-observer';
 import emailjs from '@emailjs/browser';
-import { 
-  FiMail, 
-  FiGithub, 
-  FiLinkedin, 
-  FiMapPin, 
-  FiSend, 
+import {
+  FiMail,
+  FiGithub,
+  FiLinkedin,
+  FiMapPin,
+  FiSend,
   FiCheckCircle,
   FiAlertCircle,
-  FiTwitter,
   FiInstagram,
   FiUser,
-  FiMessageSquare
+  FiMessageSquare,
+  FiArrowUpRight,
 } from 'react-icons/fi';
 import { personalInfo } from '@/app/lib/data';
-import { EMAILJS_CONFIG } from '@/app/lib/emailjs';  // Import from your emailjs config
+import { EMAILJS_CONFIG } from '@/app/lib/emailjs';
 
 export default function Contact() {
-  const [ref, inView] = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  });
-  
   const formRef = useRef<HTMLFormElement>(null);
   const [formStatus, setFormStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
@@ -48,7 +41,6 @@ export default function Contact() {
     setFormStatus('loading');
     setErrorMessage('');
 
-    // Validate form
     if (!formData.user_name || !formData.user_email || !formData.message) {
       setFormStatus('error');
       setErrorMessage('Please fill in all required fields');
@@ -56,11 +48,12 @@ export default function Contact() {
       return;
     }
 
-    // Check if EmailJS is configured
     if (!EMAILJS_CONFIG.SERVICE_ID || EMAILJS_CONFIG.SERVICE_ID === 'YOUR_SERVICE_ID') {
       setFormStatus('error');
-      setErrorMessage('Email service not configured. Please email me directly at ' + personalInfo.email);
-      setTimeout(() => setFormStatus('idle'), 3000);
+      setErrorMessage(
+        'Email service not configured. Please email me directly at ' + personalInfo.email
+      );
+      setTimeout(() => setFormStatus('idle'), 4000);
       return;
     }
 
@@ -74,263 +67,212 @@ export default function Contact() {
 
       if (result.text === 'OK') {
         setFormStatus('success');
-        setFormData({
-          user_name: '',
-          user_email: '',
-          subject: '',
-          message: '',
-        });
+        setFormData({ user_name: '', user_email: '', subject: '', message: '' });
         setTimeout(() => setFormStatus('idle'), 5000);
       } else {
         throw new Error('Failed to send');
       }
-    } catch (error) {
-      console.error('Email send error:', error);
+    } catch {
       setFormStatus('error');
-      setErrorMessage('Failed to send message. Please email me directly at ' + personalInfo.email);
+      setErrorMessage(
+        'Failed to send message. Please email me directly at ' + personalInfo.email
+      );
       setTimeout(() => setFormStatus('idle'), 5000);
     }
   };
 
   const contactMethods = [
-    { icon: FiMail, label: 'Email', value: personalInfo.email, href: `mailto:${personalInfo.email}`, color: 'bg-orange-500' },
-    { icon: FiGithub, label: 'GitHub', value: 'github.com/sagarkumarpatel', href: personalInfo.github, color: 'bg-dark-bg border border-dark-borderGlow' },
-    { icon: FiLinkedin, label: 'LinkedIn', value: 'linkedin.com/in/sagar-patel', href: personalInfo.linkedin, color: 'bg-blue-600' },
-  ];
-
-  const socialLinks = [
-    { icon: FiGithub, href: personalInfo.github, label: 'GitHub' },
-    { icon: FiLinkedin, href: personalInfo.linkedin, label: 'LinkedIn' },
-    { icon: FiInstagram, href: personalInfo.instagram, label: 'Instagram' },
+    { icon: FiMail, label: 'Email', value: personalInfo.email, href: `mailto:${personalInfo.email}` },
+    { icon: FiGithub, label: 'GitHub', value: 'github.com/sagarkumarpatel', href: personalInfo.github },
+    { icon: FiLinkedin, label: 'LinkedIn', value: 'linkedin.com/in/sagar-patel', href: personalInfo.linkedin },
+    { icon: FiInstagram, label: 'Instagram', value: '@sagar1_xx', href: personalInfo.instagram },
   ];
 
   return (
-    <section id="contact" ref={ref} className="py-20 px-4 bg-dark-bg">
-      <div className="max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12"
-        >
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Get In Touch</h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-dark-accent to-orange-500 mx-auto rounded-full" />
-          <p className="text-dark-textMuted mt-4">
-            Have a project in mind? Let's collaborate!
-          </p>
-        </motion.div>
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="mt-20 space-y-6 sm:mt-24"
+    >
+      <div className="space-y-2">
+        <h2 id="contact-heading" className="font-display text-2xl text-[var(--ink)]">
+          Contact
+        </h2>
+        <p className="max-w-[62ch] text-base text-[var(--ink-muted)]">
+          Open to internships, full-time roles, and interesting engineering collaborations.
+        </p>
+      </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          {/* Left Column - Contact Info */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            <h3 className="text-2xl font-semibold mb-6">Let's Talk</h3>
-            <p className="text-dark-textMuted mb-8">
-              I'm currently available for internships and full-time opportunities. 
-              Feel free to reach out if you'd like to discuss a project or just want to say hi!
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-12 xl:gap-4">
+        {/* Left Inverse Editorial Card */}
+        <div className="tile-inverse flex flex-col justify-between gap-8 lg:col-span-5">
+          <div className="space-y-4">
+            <span className="inline-block rounded-full border border-[var(--inverse-muted)]/40 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-[var(--accent)]">
+              Get in touch
+            </span>
+            <h3 className="font-display text-[clamp(2rem,4vw,2.75rem)] leading-[1.05] text-[var(--inverse-ink)]">
+              Let us build something solid.
+            </h3>
+            <p className="text-sm leading-relaxed text-[var(--inverse-muted)]">
+              I&apos;m currently available for internships and full-time opportunities.
+              Feel free to reach out if you&apos;d like to discuss a project or just say hi.
             </p>
+          </div>
 
-            <div className="space-y-4 mb-8">
-              {contactMethods.map((method, index) => (
-                <motion.a
-                  key={method.label}
-                  href={method.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={inView ? { opacity: 1, x: 0 } : {}}
-                  transition={{ duration: 0.4, delay: 0.3 + index * 0.1 }}
-                  whileHover={{ scale: 1.02 }}
-                  className="flex items-center gap-4 p-4 bg-dark-card border border-dark-borderGlow rounded-xl shadow-md hover:shadow-lg transition-all"
-                >
-                  <div className={`p-3 rounded-lg ${method.color}`}>
-                    <method.icon className="text-white text-xl" />
-                  </div>
-                  <div className="flex-1">
-                    <div className="text-sm text-dark-textMuted">{method.label}</div>
-                    <div className="font-medium text-dark-textMain">{method.value}</div>
-                  </div>
-                </motion.a>
-              ))}
-            </div>
-
-            {/* Location */}
-            <div className="flex items-center gap-4 p-4 bg-dark-card border border-dark-borderGlow rounded-xl shadow-md">
-              <div className="p-3 rounded-lg bg-dark-accent">
-                <FiMapPin className="text-white text-xl" />
-              </div>
-              <div>
-                <div className="text-sm text-dark-textMuted">Location</div>
-                <div className="font-medium text-dark-textMain">{personalInfo.location}</div>
-              </div>
-            </div>
-
-            {/* Response Time Note */}
-            <div className="mt-6 p-4 bg-dark-accent/10 border border-dark-accent/20 rounded-xl">
-              <p className="text-sm text-dark-accent text-center">
-                ⚡ I typically respond within 24-48 hours
-              </p>
-            </div>
-
-            {/* Social Links */}
-            <div className="mt-8">
-              <h4 className="text-sm font-semibold mb-3 text-dark-textMuted">Connect on Social Media</h4>
-              <div className="flex gap-3">
-                {socialLinks.map((social, index) => (
-                  <motion.a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    initial={{ opacity: 0, scale: 0 }}
-                    animate={inView ? { opacity: 1, scale: 1 } : {}}
-                    transition={{ duration: 0.3, delay: 0.5 + index * 0.1 }}
-                    whileHover={{ y: -3 }}
-                    className="p-3 bg-dark-card border border-dark-borderGlow rounded-full shadow-md hover:shadow-lg transition-all group"
-                  >
-                    <social.icon className="text-dark-textMain group-hover:text-dark-accent text-xl transition-colors" />
-                  </motion.a>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Right Column - Contact Form */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.3 }}
-          >
-            <form ref={formRef} onSubmit={sendEmail} className="bg-dark-card border border-dark-borderGlow rounded-2xl p-6 shadow-xl">
-              <h3 className="text-2xl font-semibold mb-6">Send a Message</h3>
-              
-              <div className="space-y-4">
-                <div>
-                  <label className="block text-sm font-medium mb-2 text-dark-textMuted">
-                    Your Name *
-                  </label>
-                  <div className="relative">
-                    <FiUser className="absolute left-3 top-1/2 -translate-y-1/2 text-dark-textMuted" />
-                    <input
-                      type="text"
-                      name="user_name"
-                      value={formData.user_name}
-                      onChange={handleChange}
-                      required
-                      className="w-full pl-10 pr-4 py-3 rounded-lg border border-dark-borderGlow bg-dark-bg text-dark-textMain focus:outline-none focus:ring-2 focus:ring-dark-accent focus:border-dark-accent transition"
-                      placeholder="John Doe"
-                    />
+          <div className="space-y-2.5">
+            {contactMethods.map((method) => (
+              <a
+                key={method.label}
+                href={method.href}
+                target={method.href.startsWith('mailto:') ? undefined : '_blank'}
+                rel={method.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+                className="group flex items-center justify-between gap-3 rounded-[var(--radius-media)] border border-[var(--inverse-muted)]/30 p-3 transition-colors hover:border-[var(--accent)]"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <method.icon className="shrink-0 text-[var(--accent)]" size={16} />
+                  <div className="min-w-0">
+                    <div className="font-mono text-[10px] uppercase tracking-wider text-[var(--inverse-muted)]">
+                      {method.label}
+                    </div>
+                    <div className="truncate text-sm font-medium text-[var(--inverse-ink)]">
+                      {method.value}
+                    </div>
                   </div>
                 </div>
+                <FiArrowUpRight
+                  className="shrink-0 text-[var(--inverse-muted)] group-hover:text-[var(--accent)]"
+                  size={15}
+                />
+              </a>
+            ))}
+          </div>
 
-                <div>
-                  <label className="block text-sm font-medium mb-2 text-dark-textMuted">
-                    Email Address *
-                  </label>
-                  <div className="relative">
-                    <FiMail className="absolute left-3 top-1/2 -translate-y-1/2 text-dark-textMuted" />
-                    <input
-                      type="email"
-                      name="user_email"
-                      value={formData.user_email}
-                      onChange={handleChange}
-                      required
-                      className="w-full pl-10 pr-4 py-3 rounded-lg border border-dark-borderGlow bg-dark-bg text-dark-textMain focus:outline-none focus:ring-2 focus:ring-dark-accent focus:border-dark-accent transition"
-                      placeholder="john@example.com"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium mb-2 text-dark-textMuted">
-                    Subject
-                  </label>
-                  <input
-                    type="text"
-                    name="subject"
-                    value={formData.subject}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-lg border border-dark-borderGlow bg-dark-bg text-dark-textMain focus:outline-none focus:ring-2 focus:ring-dark-accent focus:border-dark-accent transition"
-                    placeholder="Project Inquiry / Job Opportunity"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium mb-2 text-dark-textMuted">
-                    Message *
-                  </label>
-                  <div className="relative">
-                    <FiMessageSquare className="absolute left-3 top-3 text-dark-textMuted" />
-                    <textarea
-                      name="message"
-                      value={formData.message}
-                      onChange={handleChange}
-                      required
-                      rows={5}
-                      className="w-full pl-10 pr-4 py-3 rounded-lg border border-dark-borderGlow bg-dark-bg text-dark-textMain focus:outline-none focus:ring-2 focus:ring-dark-accent focus:border-dark-accent transition resize-none"
-                      placeholder="Tell me about your project or opportunity..."
-                    />
-                  </div>
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={formStatus === 'loading'}
-                  className={`w-full py-3 rounded-lg font-medium text-white transition-all flex items-center justify-center gap-2 ${
-                    formStatus === 'loading'
-                      ? 'bg-dark-card border border-dark-borderGlow text-dark-textMuted cursor-not-allowed'
-                      : 'bg-gradient-to-r from-dark-accent to-orange-500 hover:shadow-lg transform hover:scale-[1.02]'
-                  }`}
-                >
-                  {formStatus === 'loading' ? (
-                    <>
-                      <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                      Sending...
-                    </>
-                  ) : formStatus === 'success' ? (
-                    <>
-                      <FiCheckCircle />
-                      Message Sent!
-                    </>
-                  ) : formStatus === 'error' ? (
-                    <>
-                      <FiAlertCircle />
-                      Failed to Send
-                    </>
-                  ) : (
-                    <>
-                      <FiSend />
-                      Send Message
-                    </>
-                  )}
-                </button>
-
-                {formStatus === 'success' && (
-                  <motion.p
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="text-green-500 text-sm text-center mt-3"
-                  >
-                    ✓ Thanks for reaching out! I'll get back to you soon.
-                  </motion.p>
-                )}
-
-                {formStatus === 'error' && errorMessage && (
-                  <motion.p
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="text-red-500 text-sm text-center mt-3"
-                  >
-                    ⚠ {errorMessage}
-                  </motion.p>
-                )}
-              </div>
-            </form>
-          </motion.div>
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--inverse-muted)]/25 pt-4 font-mono text-xs text-[var(--inverse-muted)]">
+            <span className="inline-flex items-center gap-1.5">
+              <FiMapPin className="text-[var(--accent)]" size={13} />
+              {personalInfo.location}
+            </span>
+            <span>Replies within 24–48h</span>
+          </div>
         </div>
+
+        {/* Right Contact Form Card */}
+        <form ref={formRef} onSubmit={sendEmail} className="tile flex flex-col gap-5 lg:col-span-7">
+          <div className="flex items-center justify-between border-b border-[var(--line-soft)] pb-3">
+            <h3 className="font-mono text-sm font-medium text-[var(--ink)]">Send a message</h3>
+            <span className="font-mono text-xs text-[var(--ink-muted)]">* required</span>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label className="mb-1.5 block font-mono text-xs text-[var(--ink-muted)]">
+                Your Name *
+              </label>
+              <div className="relative">
+                <FiUser className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--ink-muted)]" size={15} />
+                <input
+                  type="text"
+                  name="user_name"
+                  value={formData.user_name}
+                  onChange={handleChange}
+                  required
+                  placeholder="John Doe"
+                  className="w-full rounded-[var(--radius-media)] border-[1.5px] border-[var(--line)] bg-[var(--tile-sunk)] py-2.5 pl-9 pr-3 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]/70 focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="mb-1.5 block font-mono text-xs text-[var(--ink-muted)]">
+                Email Address *
+              </label>
+              <div className="relative">
+                <FiMail className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--ink-muted)]" size={15} />
+                <input
+                  type="email"
+                  name="user_email"
+                  value={formData.user_email}
+                  onChange={handleChange}
+                  required
+                  placeholder="john@example.com"
+                  className="w-full rounded-[var(--radius-media)] border-[1.5px] border-[var(--line)] bg-[var(--tile-sunk)] py-2.5 pl-9 pr-3 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]/70 focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label className="mb-1.5 block font-mono text-xs text-[var(--ink-muted)]">
+              Subject
+            </label>
+            <input
+              type="text"
+              name="subject"
+              value={formData.subject}
+              onChange={handleChange}
+              placeholder="Project Inquiry / Job Opportunity"
+              className="w-full rounded-[var(--radius-media)] border-[1.5px] border-[var(--line)] bg-[var(--tile-sunk)] px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]/70 focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+            />
+          </div>
+
+          <div className="flex-1">
+            <label className="mb-1.5 block font-mono text-xs text-[var(--ink-muted)]">
+              Message *
+            </label>
+            <div className="relative">
+              <FiMessageSquare className="absolute left-3 top-3 text-[var(--ink-muted)]" size={15} />
+              <textarea
+                name="message"
+                value={formData.message}
+                onChange={handleChange}
+                required
+                rows={5}
+                placeholder="Tell me about your project or opportunity..."
+                className="w-full resize-none rounded-[var(--radius-media)] border-[1.5px] border-[var(--line)] bg-[var(--tile-sunk)] py-2.5 pl-9 pr-3 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]/70 focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+              />
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            disabled={formStatus === 'loading'}
+            className="btn-brutal btn-brutal-accent w-full py-3 font-mono text-sm disabled:opacity-60 disabled:cursor-not-allowed"
+          >
+            {formStatus === 'loading' ? (
+              <>
+                <span className="h-4 w-4 animate-spin rounded-full border-2 border-[var(--on-accent)] border-t-transparent" />
+                Sending…
+              </>
+            ) : formStatus === 'success' ? (
+              <>
+                <FiCheckCircle size={16} />
+                Message Sent!
+              </>
+            ) : formStatus === 'error' ? (
+              <>
+                <FiAlertCircle size={16} />
+                Failed to Send
+              </>
+            ) : (
+              <>
+                <FiSend size={15} />
+                Send Message
+              </>
+            )}
+          </button>
+
+          {formStatus === 'success' && (
+            <p className="text-center font-mono text-xs text-emerald-600 dark:text-emerald-400">
+              Thanks for reaching out! I&apos;ll get back to you soon.
+            </p>
+          )}
+
+          {formStatus === 'error' && errorMessage && (
+            <p className="text-center font-mono text-xs text-rose-600 dark:text-rose-400">
+              {errorMessage}
+            </p>
+          )}
+        </form>
       </div>
     </section>
   );
