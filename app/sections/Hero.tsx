@@ -4,12 +4,14 @@ import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import {
+  FiArrowDownRight,
   FiDownload,
   FiGithub,
   FiLinkedin,
   FiMail,
 } from 'react-icons/fi';
-import { education, personalInfo } from '@/app/lib/data';
+import { codingStats, education, personalInfo, skills } from '@/app/lib/data';
+import type { LeetCodeDashboardData } from '@/app/api/leetcode/route';
 
 function getISTTime(): string {
   const now = new Date();
@@ -25,6 +27,7 @@ function getISTTime(): string {
 
 export default function Hero() {
   const [localTime, setLocalTime] = useState<string>('--:--:-- IST');
+  const [lc, setLc] = useState<LeetCodeDashboardData | null>(null);
 
   useEffect(() => {
     setLocalTime(getISTTime());
@@ -33,6 +36,26 @@ export default function Hero() {
     }, 1000);
     return () => clearInterval(interval);
   }, []);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/leetcode')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json: LeetCodeDashboardData | null) => {
+        if (active && json) setLc(json);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const currentRating = lc?.rating ?? codingStats.leetcodeRating;
+  const maxRating = lc?.maxRating ?? codingStats.leetcodeRating;
+  const rankLabel = lc?.topPercentage != null
+    ? `Top ${lc.topPercentage}%`
+    : codingStats.leetcodeRank;
+  const coreStackNames = skills.map((s) => s.name);
 
   const currentEdu = education[0];
   const studyingLabel = currentEdu
@@ -150,6 +173,55 @@ export default function Hero() {
               sizes="(max-width: 1024px) 100vw, 400px"
               className="object-cover object-top"
             />
+          </div>
+        </motion.div>
+
+        {/* Bottom Row: Live LeetCode Rating Pill Card + Moving Core Stack Marquee */}
+        <motion.a
+          href="#problem-solving"
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+          className="group tile tile-interactive flex flex-col justify-between gap-5 lg:col-span-4"
+        >
+          <div className="flex items-start justify-between gap-3">
+            <span className="inline-block rounded-[var(--radius-media)] border-[1.5px] border-[var(--line)] bg-[var(--accent)] px-4 py-1.5 font-mono text-3xl font-semibold leading-none text-[var(--on-accent)] tabular-nums">
+              {currentRating}
+            </span>
+            <FiArrowDownRight
+              size={20}
+              className="shrink-0 text-[var(--ink-muted)] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:text-[var(--ink)]"
+            />
+          </div>
+          <div className="space-y-1">
+            <p className="text-base font-medium text-[var(--ink)]">
+              LeetCode current rating
+            </p>
+            <p className="font-mono text-xs text-[var(--ink-muted)] tabular-nums">
+              All-time max {maxRating} | {rankLabel}
+            </p>
+          </div>
+        </motion.a>
+
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+          className="tile flex flex-col justify-between gap-6 overflow-hidden bg-[var(--tile-sunk)] lg:col-span-8"
+        >
+          <span className="font-mono text-xs text-[var(--ink-muted)]">Core stack</span>
+
+          <div className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+            <div className="animate-marquee gap-2.5 pr-2.5">
+              {[...coreStackNames, ...coreStackNames].map((name, idx) => (
+                <span
+                  key={`${name}-${idx}`}
+                  className="shrink-0 rounded-full border-[1.5px] border-[var(--line)] bg-[var(--tile)] px-4 py-1.5 font-mono text-xs font-medium text-[var(--ink)] whitespace-nowrap"
+                >
+                  {name}
+                </span>
+              ))}
+            </div>
           </div>
         </motion.div>
       </div>

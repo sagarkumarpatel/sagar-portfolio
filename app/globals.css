@@ -202,6 +202,25 @@
   background: var(--ink);
 }
 
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 65s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tile-interactive {
     transition: none;
@@ -210,6 +229,9 @@
   .tile-interactive:focus-visible,
   .tile-interactive:focus-within {
     transform: none;
+  }
+  .animate-marquee {
+    animation: none;
   }
 }
 
