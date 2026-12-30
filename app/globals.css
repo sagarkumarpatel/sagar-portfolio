@@ -1,6 +1,7 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
 @layer base {
   :root {
     --theme-bg: #F8F9FA;
@@ -26,11 +27,16 @@
     @apply bg-dark-bg text-dark-textMuted antialiased selection:bg-dark-accent selection:text-white;
     transition: background-color 0.3s ease, color 0.3s ease;
   }
-  
-  h1, h2, h3, h4, h5, h6 {
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     @apply text-dark-textMain;
   }
-  
+
   html {
     scroll-behavior: smooth;
   }
@@ -40,16 +46,16 @@
   .bg-gradient-primary {
     @apply bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600;
   }
-  
+
   .text-gradient {
     @apply bg-gradient-primary bg-clip-text text-transparent;
   }
-  
+
   .animate-gradient {
     background-size: 200% 200%;
     animation: gradient 3s ease infinite;
   }
-  
+
   .glow {
     box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
   }
@@ -88,47 +94,6 @@
   backface-visibility: hidden;
 }
 
-/* About section: always force dark text over the bright Vanta clouds background.
-   The sky-blue/white cloud animation is always bright, so white dark-mode text 
-   would be unreadable. These overrides are scoped strictly to #about only. */
-#about,
-#about h2,
-#about h3,
-#about h4,
-#about p,
-#about label,
-#about span {
-  color: #111827;
-}
-
-.dark #about .text-dark-textMuted,
-#about .text-dark-textMuted {
-  color: #374151 !important;
-}
-
-.dark #about .text-dark-textMain,
-#about .text-dark-textMain {
-  color: #111827 !important;
-}
-
-.dark #about h2,
-.dark #about h3,
-.dark #about h4 {
-  color: #111827 !important;
-}
-
-/* Keep accent color and gradient colors unaffected */
-.dark #about .text-dark-accent {
-  color: #FF5733 !important;
-}
-
-/* In dark mode, the card backgrounds inside #about must be light (white/off-white)
-   because our text is forced dark. Without this, dark bg + dark text = invisible. */
-.dark #about .bg-dark-card {
-  background-color: rgba(255, 255, 255, 0.88) !important;
-  border-color: rgba(0, 0, 0, 0.08) !important;
-}
-
 /* Stat counter numbers also need to be dark */
 .dark #about .text-2xl {
   color: #111827 !important;
@@ -138,4 +103,3 @@
 .dark #about .text-xs {
   color: #374151 !important;
 }
-

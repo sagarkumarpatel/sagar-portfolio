@@ -1,7 +1,7 @@
 'use client';
 
 import { motion, useInView, useMotionValue, useTransform, animate } from 'framer-motion';
-import { useRef, useState, useMemo, useEffect } from 'react';
+import { Component, useRef, useState, useMemo, useEffect, type ErrorInfo, type ReactNode } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Html, Stars, Float, Line } from '@react-three/drei';
 import * as THREE from 'three';
@@ -179,7 +179,79 @@ const GalaxyScene = () => {
   );
 };
 
+function checkWebGLSupport(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    const canvas = document.createElement('canvas');
+    const gl =
+      canvas.getContext('webgl2') ||
+      canvas.getContext('webgl') ||
+      canvas.getContext('experimental-webgl');
+    if (!gl) return false;
+    const webgl = gl as WebGLRenderingContext;
+    const loseCtx = webgl.getExtension('WEBGL_lose_context');
+    if (loseCtx) loseCtx.loseContext();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+class WebGLErrorBoundary extends Component<
+  { fallback: ReactNode; children: ReactNode },
+  { hasError: boolean }
+> {
+  constructor(props: { fallback: ReactNode; children: ReactNode }) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError(): { hasError: boolean } {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    console.warn('[Skills3D] WebGL canvas failed to initialize. Showing fallback view.', error, info);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return this.props.fallback;
+    }
+    return this.props.children;
+  }
+}
+
+function Skills3DFallback() {
+  return (
+    <div className="absolute inset-0 flex flex-col items-center justify-center pt-40 pb-16 px-4 z-10 overflow-hidden">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,255,255,0.08)_0%,transparent_60%)] pointer-events-none" />
+      <div className="relative max-w-4xl w-full flex flex-wrap justify-center gap-3 md:gap-4">
+        {skills.map((skill) => {
+          const config = categoryConfig[skill.category] || { color: '#06b6d4' };
+          const Icon = skillIcons[skill.name] || DiCodeBadge;
+          return (
+            <div
+              key={skill.name}
+              className="flex items-center gap-2 px-4 py-2 rounded-full bg-dark-card/80 backdrop-blur-md border border-dark-borderGlow shadow-md transition-transform duration-300 hover:scale-105"
+            >
+              <Icon className="text-lg" style={{ color: config.color }} />
+              <span className="text-sm font-medium text-dark-textMain">{skill.name}</span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 function Skills3D() {
+  const [webglStatus, setWebglStatus] = useState<'checking' | 'supported' | 'unsupported'>('checking');
+
+  useEffect(() => {
+    setWebglStatus(checkWebGLSupport() ? 'supported' : 'unsupported');
+  }, []);
+
   return (
     <div className="relative w-full h-[100vh] min-h-[800px] bg-dark-bg overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-dark-bg/50 to-dark-bg pointer-events-none z-10" />
@@ -192,18 +264,41 @@ function Skills3D() {
         </p>
       </div>
       <div className="absolute inset-0">
-        <Canvas camera={{ position: [0, 8, 25], fov: 60 }} dpr={[1, 2]}>
-          <ambientLight intensity={0.2} />
-          <pointLight position={[0, 0, 0]} intensity={2} color="#00ffff" />
-          <Stars radius={50} depth={50} count={3000} factor={4} saturation={0} fade speed={1} />
-          <GalaxyScene />
-        </Canvas>
+        {webglStatus === 'supported' ? (
+          <WebGLErrorBoundary fallback={<Skills3DFallback />}>
+            <Canvas
+              camera={{ position: [0, 8, 25], fov: 60 }}
+              dpr={[1, 2]}
+              gl={{
+                antialias: true,
+                powerPreference: 'default',
+                failIfMajorPerformanceCaveat: false,
+              }}
+              onCreated={({ gl }) => {
+                const handleContextLost = (e: Event) => {
+                  e.preventDefault();
+                  setWebglStatus('unsupported');
+                };
+                gl.domElement.addEventListener('webglcontextlost', handleContextLost, false);
+              }}
+            >
+              <ambientLight intensity={0.2} />
+              <pointLight position={[0, 0, 0]} intensity={2} color="#00ffff" />
+              <Stars radius={50} depth={50} count={3000} factor={4} saturation={0} fade speed={1} />
+              <GalaxyScene />
+            </Canvas>
+          </WebGLErrorBoundary>
+        ) : webglStatus === 'unsupported' ? (
+          <Skills3DFallback />
+        ) : null}
       </div>
-      <div className="absolute bottom-10 left-0 w-full text-center z-20 pointer-events-none md:hidden">
-        <p className="text-xs text-dark-textMuted uppercase tracking-widest animate-pulse">
-          Touch & drag to explore
-        </p>
-      </div>
+      {webglStatus === 'supported' && (
+        <div className="absolute bottom-10 left-0 w-full text-center z-20 pointer-events-none md:hidden">
+          <p className="text-xs text-dark-textMuted uppercase tracking-widest animate-pulse">
+            Touch & drag to explore
+          </p>
+        </div>
+      )}
       <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-dark-bg to-transparent z-10 pointer-events-none" />
     </div>
   );
